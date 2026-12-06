@@ -28,7 +28,11 @@ app.config["DATABASE_URL"] = os.environ["DATABASE_URL"]
 app.teardown_appcontext(db.close_db)
 
 NAV_LINKS = {
-    "tenant": [("Browse Units", "tenant_units"), ("My Leases", "tenant_leases")],
+    "tenant": [
+        ("Browse Units", "tenant_units"),
+        ("My Leases", "tenant_leases"),
+        ("Maintenance Requests", "tenant_requests"),
+    ],
     "landlord": [],
 }
 
@@ -254,6 +258,62 @@ def tenant_leases():
     for row in rows:
         roommates.setdefault(row["lease_id"], []).append(row["name"])
     return render_template("leases.html", leases=leases, roommates=roommates)
+
+
+def active_units(tenant_id):
+    return db.query(
+        "select lease.property_id, lease.unit_no, address "
+        "from signs, lease, property "
+        "where signs.tenant_id = %s "
+        "and signs.lease_id = lease.lease_id "
+        "and lease.property_id = property.property_id "
+        "and lease.status = 'active' "
+        "order by address, lease.unit_no",
+        (tenant_id,),
+    )
+
+
+@app.route("/tenant/requests", methods=["GET", "POST"])
+@login_required("tenant")
+def tenant_requests():
+    tenant_id = session["person_id"]
+    units = active_units(tenant_id)
+    if request.method == "POST":
+        property_id, _, unit_no = request.form.get("unit", "").partition("|")
+        description = request.form.get("description", "").strip()
+        allowed = [(str(u["property_id"]), u["unit_no"]) for u in units]
+        if (property_id, unit_no) not in allowed:
+            flash("You can only submit requests for a unit on your active lease.", "error")
+        elif not description or len(description) > 200:
+            flash("Description is required and must be 200 characters or less.", "error")
+        else:
+            category, urgency = ai.classify_request(description)
+            db.execute(
+                "insert into maintenance_request "
+                "values (%s, %s, %s, %s, %s, 'open', %s, null, null, %s, %s)",
+                (
+                    db.next_id("maintenance_request", "request_id"),
+                    tenant_id,
+                    int(property_id),
+                    unit_no,
+                    description,
+                    date.today(),
+                    category,
+                    urgency,
+                ),
+            )
+            flash(f"Request submitted. Tagged as {category}, {urgency} urgency.", "success")
+        return redirect(url_for("tenant_requests"))
+    requests_list = db.query(
+        "select description, address, maintenance_request.unit_no, "
+        "maintenance_request.status, submitted_date, resolved_date, ai_category, ai_urgency "
+        "from maintenance_request, property "
+        "where maintenance_request.property_id = property.property_id "
+        "and tenant_id = %s "
+        "order by submitted_date desc, request_id desc",
+        (tenant_id,),
+    )
+    return render_template("tenant_requests.html", units=units, requests=requests_list)
 
 
 @app.errorhandler(403)
