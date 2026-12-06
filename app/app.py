@@ -488,7 +488,7 @@ def new_unit(property_id):
         ):
             flash(f"Unit {unit_no} already exists in this property.", "error")
         else:
-            predicted = ai.predict_rent(prop["city"], bedrooms, bathrooms, to_int(sqft))
+            predicted = ai.predict_rent(prop["city"], bedrooms)
             db.execute(
                 "insert into unit values (%s, %s, %s, %s, %s, %s, %s, %s)",
                 (property_id, unit_no, bedrooms, bathrooms, to_int(sqft), rent, form["status"], predicted),
