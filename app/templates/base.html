@@ -13,8 +13,8 @@
       {% if session.person_id %}
       <nav class="nav" aria-label="Main">
         <a class="nav-link" href="{{ url_for(session.role) }}">Dashboard</a>
-        {% for label in upcoming_links %}
-        <span class="nav-link is-disabled" aria-disabled="true">{{ label }}</span>
+        {% for label, endpoint in nav_links %}
+        <a class="nav-link" href="{{ url_for(endpoint) }}">{{ label }}</a>
         {% endfor %}
       </nav>
       <div class="user">

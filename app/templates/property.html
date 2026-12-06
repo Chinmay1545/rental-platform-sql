@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ prop.address }} - Student Rental Platform{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>{{ prop.address }}</h1>
+  <p class="muted">{{ prop.city }}, {{ prop.state }} {{ prop.zip }} &middot; {{ prop.type }}{% if prop.year_built %} &middot; built {{ prop.year_built }}{% endif %}</p>
+</section>
+<section class="card">
+  <h2>Units</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Unit</th><th>Beds</th><th>Baths</th><th>Sqft</th><th>Rent</th><th>Predicted</th><th>Status</th></tr>
+      {% for u in units %}
+      <tr>
+        <td>{{ u.unit_no }}</td>
+        <td>{{ u.bedrooms }}</td>
+        <td>{{ u.bathrooms }}</td>
+        <td>{{ u.sqft or "-" }}</td>
+        <td>{{ u.rent | money }}</td>
+        <td>{{ u.predicted_rent | money }}</td>
+        <td>{{ u.status }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</section>
+<section class="card">
+  <h2>Reviews</h2>
+  {% if stats.review_count %}
+  <p class="muted">Average rating {{ "%.1f" | format(stats.avg_rating) }} / 5 from {{ stats.review_count }} review{{ "s" if stats.review_count != 1 }}.</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Rating</th><th>Comment</th><th>By</th><th>Date</th></tr>
+      {% for r in reviews %}
+      <tr>
+        <td>{{ r.rating }} / 5</td>
+        <td>{{ r.comment or "-" }}</td>
+        <td>{{ r.name }}</td>
+        <td>{{ r.review_date }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No reviews yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

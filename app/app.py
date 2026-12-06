@@ -1,4 +1,5 @@
 import os
+from datetime import date
 from functools import wraps
 from urllib.parse import urlsplit
 
@@ -16,6 +17,7 @@ from flask import (
 )
 from psycopg2 import errors
 
+import ai
 import db
 
 load_dotenv()
@@ -25,9 +27,9 @@ app.secret_key = os.environ["SECRET_KEY"]
 app.config["DATABASE_URL"] = os.environ["DATABASE_URL"]
 app.teardown_appcontext(db.close_db)
 
-UPCOMING_LINKS = {
-    "tenant": ["Browse Units", "My Leases", "Maintenance Requests", "My Reviews"],
-    "landlord": ["My Properties", "Maintenance Dashboard"],
+NAV_LINKS = {
+    "tenant": [("Browse Units", "tenant_units")],
+    "landlord": [],
 }
 
 DB_ERROR_MESSAGES = [
@@ -55,13 +57,33 @@ def login_required(role=None):
 
 
 @app.context_processor
-def inject_upcoming_links():
-    return {"upcoming_links": UPCOMING_LINKS.get(session.get("role"), [])}
+def inject_nav_links():
+    return {"nav_links": NAV_LINKS.get(session.get("role"), [])}
+
+
+@app.template_filter("money")
+def money(value):
+    return "-" if value is None else f"${value:,.2f}"
+
+
+def to_int(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def to_money(value):
+    try:
+        number = round(float(value), 2)
+    except (TypeError, ValueError):
+        return None
+    return number if 0 < number <= 999999.99 else None
 
 
 @app.route("/")
 def index():
-    if session.get("role") in UPCOMING_LINKS:
+    if session.get("role") in NAV_LINKS:
         return redirect(url_for(session["role"]))
     return redirect(url_for("login"))
 
@@ -128,6 +150,80 @@ def landlord():
         one=True,
     )
     return render_template("landlord.html", company_name=row and row["company_name"])
+
+
+@app.route("/tenant/units")
+@login_required("tenant")
+def tenant_units():
+    city = request.args.get("city", "")
+    max_rent = request.args.get("max_rent", "").strip()
+    min_bedrooms = request.args.get("min_bedrooms", "").strip()
+    conditions = ["property.property_id = unit.property_id", "status = 'available'"]
+    params = []
+    if city:
+        conditions.append("city = %s")
+        params.append(city)
+    if max_rent:
+        if to_money(max_rent) is None:
+            flash("Max rent must be a number greater than 0.", "error")
+        else:
+            conditions.append("rent <= %s")
+            params.append(to_money(max_rent))
+    if min_bedrooms:
+        if to_int(min_bedrooms) is None or to_int(min_bedrooms) < 0:
+            flash("Min bedrooms must be a whole number, 0 or more.", "error")
+        else:
+            conditions.append("bedrooms >= %s")
+            params.append(to_int(min_bedrooms))
+    units = db.query(
+        "select property.property_id, address, city, unit_no, bedrooms, bathrooms, sqft, "
+        "rent, predicted_rent, rent <= predicted_rent as good_deal "
+        "from property, unit where " + " and ".join(conditions) + " "
+        "order by city, address, unit_no",
+        params,
+    )
+    cities = db.query("select distinct city from property order by city")
+    return render_template(
+        "tenant_units.html",
+        units=units,
+        cities=cities,
+        city=city,
+        max_rent=max_rent,
+        min_bedrooms=min_bedrooms,
+    )
+
+
+@app.route("/tenant/properties/<int:property_id>")
+@login_required("tenant")
+def tenant_property(property_id):
+    prop = db.query(
+        "select * from property where property_id = %s", (property_id,), one=True
+    )
+    if prop is None:
+        flash("That property does not exist.", "error")
+        return redirect(url_for("tenant_units"))
+    units = db.query(
+        "select unit_no, bedrooms, bathrooms, sqft, rent, predicted_rent, status "
+        "from unit where property_id = %s order by unit_no",
+        (property_id,),
+    )
+    reviews = db.query(
+        "select name, rating, comment, review_date "
+        "from review, person "
+        "where review.tenant_id = person.person_id "
+        "and property_id = %s "
+        "order by review_date desc",
+        (property_id,),
+    )
+    stats = db.query(
+        "select avg(rating) as avg_rating, count(*) as review_count "
+        "from review where property_id = %s",
+        (property_id,),
+        one=True,
+    )
+    return render_template(
+        "property.html", prop=prop, units=units, reviews=reviews, stats=stats
+    )
 
 
 @app.errorhandler(403)

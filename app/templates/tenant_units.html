@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Browse Units - Student Rental Platform{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Browse Units</h1>
+  <p class="muted">Available units. A good deal means the rent is at or below the predicted rent.</p>
+</section>
+<section class="card">
+  <form method="get" class="filters">
+    <div>
+      <label for="city">City</label>
+      <select id="city" name="city">
+        <option value="">Any city</option>
+        {% for row in cities %}
+        <option value="{{ row.city }}" {% if row.city == city %}selected{% endif %}>{{ row.city }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="max_rent">Max rent</label>
+      <input type="number" id="max_rent" name="max_rent" min="1" step="any" value="{{ max_rent }}">
+    </div>
+    <div>
+      <label for="min_bedrooms">Min bedrooms</label>
+      <input type="number" id="min_bedrooms" name="min_bedrooms" min="0" value="{{ min_bedrooms }}">
+    </div>
+    <div>
+      <button type="submit" class="button" style="margin-bottom: 1rem">Search</button>
+    </div>
+  </form>
+</section>
+<section class="card">
+  {% if units %}
+  <div class="table-wrap">
+    <table>
+      <tr><th>Address</th><th>City</th><th>Unit</th><th>Beds</th><th>Baths</th><th>Sqft</th><th>Rent</th><th>Predicted</th><th></th></tr>
+      {% for u in units %}
+      <tr>
+        <td><a href="{{ url_for('tenant_property', property_id=u.property_id) }}">{{ u.address }}</a></td>
+        <td>{{ u.city }}</td>
+        <td>{{ u.unit_no }}</td>
+        <td>{{ u.bedrooms }}</td>
+        <td>{{ u.bathrooms }}</td>
+        <td>{{ u.sqft or "-" }}</td>
+        <td>{{ u.rent | money }}</td>
+        <td>{{ u.predicted_rent | money }}</td>
+        <td>{% if u.good_deal %}<span class="tag tag-good">Good deal</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No available units match your search.</p>
+  {% endif %}
+</section>
+{% endblock %}
