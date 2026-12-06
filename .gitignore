@@ -1,2 +1,5 @@
 .DS_Store
 Video/
+.env
+__pycache__/
+.venv/

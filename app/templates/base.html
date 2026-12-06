@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Student Rental Platform{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('index') }}">Student Rental Platform</a>
+      {% if session.person_id %}
+      <nav class="nav" aria-label="Main">
+        <a class="nav-link" href="{{ url_for(session.role) }}">Dashboard</a>
+        {% for label in upcoming_links %}
+        <span class="nav-link is-disabled" aria-disabled="true">{{ label }}</span>
+        {% endfor %}
+      </nav>
+      <div class="user">
+        <span class="user-name">{{ session.name }}</span>
+        <span class="role-badge">{{ session.role }}</span>
+        <a class="logout" href="{{ url_for('logout') }}">Log out</a>
+      </div>
+      {% else %}
+      <nav class="nav nav-end" aria-label="Main">
+        <a class="nav-link" href="{{ url_for('login') }}">Log in</a>
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flashes">
+      {% for category, message in messages %}
+      <div class="flash flash-{{ category }}" role="alert">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

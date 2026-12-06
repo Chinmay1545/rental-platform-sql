@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - Student Rental Platform{% endblock %}
+{% block content %}
+<section class="card auth-card">
+  <h1>{{ title }}</h1>
+  <p class="muted">{{ message }}</p>
+  <a class="button" href="{{ url_for('index') }}">Back to home</a>
+</section>
+{% endblock %}
