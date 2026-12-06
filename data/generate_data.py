@@ -11,7 +11,7 @@ fake = Faker("en_US")
 Faker.seed(SEED)
 
 TODAY = date(2026, 11, 7)
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+OUT = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(OUT, exist_ok=True)
 
 N_LANDLORDS = 12
