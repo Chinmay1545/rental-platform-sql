@@ -30,11 +30,11 @@ Login is by email only.
 
 | Role | Email |
 |---|---|
-| Tenant | `amanda.brown48@example.com` |
-| Tenant | `thomas.coleman54@example.com` |
-| Tenant | `jared.johnson2@example.com` |
-| Tenant | `elizabeth.aguilar58@example.com` |
-| Landlord | `karl.page37@example.com` |
-| Landlord | `danny.lee39@example.com` |
-| Landlord | `william.santos84@example.com` |
-| Landlord | `charles.wolfe1@example.com` |
+| Tenant | `amanda@example.com` |
+| Tenant | `thomas@example.com` |
+| Tenant | `jared@example.com` |
+| Tenant | `elizabeth@example.com` |
+| Landlord | `karl@example.com` |
+| Landlord | `danny@example.com` |
+| Landlord | `william@example.com` |
+| Landlord | `charles@example.com` |

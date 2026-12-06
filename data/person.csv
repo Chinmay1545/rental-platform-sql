@@ -1,8 +1,8 @@
 person_id,name,email,phone
-1,Karl Page,karl.page37@example.com,(623) 259-2745
-2,Danny Lee,danny.lee39@example.com,(480) 778-4201
-3,Charles Wolfe,charles.wolfe1@example.com,(480) 814-3893
-4,William Santos,william.santos84@example.com,(602) 498-5614
+1,Karl Page,karl@example.com,(623) 259-2745
+2,Danny Lee,danny@example.com,(480) 778-4201
+3,Charles Wolfe,charles@example.com,(480) 814-3893
+4,William Santos,william@example.com,(602) 498-5614
 5,Ricardo Sloan,ricardo.sloan57@example.com,(602) 671-9927
 6,Jeffrey Huber,jeffrey.huber16@example.com,(623) 647-7447
 7,Stefanie Oneill,stefanie.oneill20@example.com,(623) 396-7232
@@ -11,15 +11,15 @@ person_id,name,email,phone
 10,Amy Alexander,amy.alexander86@example.com,(480) 908-9106
 11,Heather Simpson,heather.simpson98@example.com,(623) 759-8957
 12,Todd Green,todd.green66@example.com,(623) 925-8803
-13,Thomas Coleman,thomas.coleman54@example.com,(480) 672-2225
-14,Jared Johnson,jared.johnson2@example.com,(623) 963-1995
+13,Thomas Coleman,thomas@example.com,(480) 672-2225
+14,Jared Johnson,jared@example.com,(623) 963-1995
 15,Charles Gray,charles.gray34@example.com,(623) 938-9544
-16,Amanda Brown,amanda.brown48@example.com,(602) 591-7312
+16,Amanda Brown,amanda@example.com,(602) 591-7312
 17,Edward Buchanan,edward.buchanan86@example.com,(623) 574-5662
 18,Deborah Boyd,deborah.boyd65@example.com,(602) 368-2758
 19,Brittany Snyder,brittany.snyder93@example.com,(602) 319-5372
 20,Paul Taylor,paul.taylor25@example.com,(480) 556-2869
-21,Elizabeth Aguilar,elizabeth.aguilar58@example.com,(602) 701-7900
+21,Elizabeth Aguilar,elizabeth@example.com,(602) 701-7900
 22,Justin Macdonald,justin.macdonald79@example.com,(480) 717-2651
 23,William Martin,william.martin29@example.com,(480) 300-9085
 24,Jennifer King,jennifer.king24@example.com,(480) 627-9134
