@@ -494,6 +494,62 @@ def new_unit(property_id):
     return render_template("unit_form.html", form=form, prop=prop, statuses=UNIT_STATUSES)
 
 
+@app.route(
+    "/landlord/properties/<int:property_id>/units/<unit_no>/edit", methods=["GET", "POST"]
+)
+@login_required("landlord")
+def edit_unit(property_id, unit_no):
+    prop = own_property(property_id)
+    unit = db.query(
+        "select * from unit where property_id = %s and unit_no = %s",
+        (property_id, unit_no),
+        one=True,
+    )
+    if unit is None:
+        flash("That unit does not exist.", "error")
+        return redirect(url_for("landlord_properties"))
+    if request.method == "POST":
+        rent = to_positive(request.form.get("rent"))
+        status = request.form.get("status")
+        if rent is None:
+            flash("Rent must be a number greater than 0.", "error")
+        elif status not in UNIT_STATUSES:
+            flash("Choose a unit status.", "error")
+        else:
+            db.execute(
+                "update unit set rent = %s, status = %s "
+                "where property_id = %s and unit_no = %s",
+                (rent, status, property_id, unit_no),
+            )
+            flash(f"Unit {unit_no} updated.", "success")
+            return redirect(url_for("landlord_properties"))
+    return render_template("unit_edit.html", prop=prop, unit=unit, statuses=UNIT_STATUSES)
+
+
+@app.route(
+    "/landlord/properties/<int:property_id>/units/<unit_no>/delete", methods=["POST"]
+)
+@login_required("landlord")
+def delete_unit(property_id, unit_no):
+    own_property(property_id)
+    params = (property_id, unit_no)
+    history = db.query(
+        "select count(*) as n from lease where property_id = %s and unit_no = %s",
+        params,
+        one=True,
+    )["n"] + db.query(
+        "select count(*) as n from maintenance_request where property_id = %s and unit_no = %s",
+        params,
+        one=True,
+    )["n"]
+    if history:
+        flash("This unit has leases or maintenance requests and cannot be deleted.", "error")
+    else:
+        db.execute("delete from unit where property_id = %s and unit_no = %s", params)
+        flash(f"Unit {unit_no} deleted.", "success")
+    return redirect(url_for("landlord_properties"))
+
+
 @app.errorhandler(403)
 def forbidden(error):
     return (
