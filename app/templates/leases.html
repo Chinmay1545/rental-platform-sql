@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My Leases - Student Rental Platform{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>My Leases</h1>
+</section>
+<section class="card">
+  {% if leases %}
+  <div class="table-wrap">
+    <table>
+      <tr><th>Address</th><th>Unit</th><th>Start</th><th>End</th><th>Rent</th><th>Deposit</th><th>Status</th><th>Roommates</th></tr>
+      {% for l in leases %}
+      <tr>
+        <td>{{ l.address }}, {{ l.city }}</td>
+        <td>{{ l.unit_no }}</td>
+        <td>{{ l.start_date }}</td>
+        <td>{{ l.end_date }}</td>
+        <td>{{ l.monthly_rent | money }}</td>
+        <td>{{ l.deposit | money }}</td>
+        <td><span class="tag {% if l.status == 'active' %}tag-good{% endif %}">{{ l.status }}</span></td>
+        <td>{{ roommates.get(l.lease_id, []) | join(", ") or "-" }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">You have not signed any leases yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

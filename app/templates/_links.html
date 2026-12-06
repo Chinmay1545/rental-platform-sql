@@ -1,0 +1,5 @@
+<ul class="link-list">
+  {% for label, endpoint in nav_links %}
+  <li><a class="link-card" href="{{ url_for(endpoint) }}">{{ label }}</a></li>
+  {% endfor %}
+</ul>

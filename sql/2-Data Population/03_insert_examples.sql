@@ -1,7 +1,5 @@
--- Manual INSERT examples: a new landlord joins and lists a new property with two units
-
 insert into person
-values (133, 'Maria Lopez', 'maria.lopez@example.com', '(480) 555-0142');
+values (133, 'Maria Lopez', 'maria@example.com', '(480) 555-0142');
 
 insert into landlord
 values (133, 'Lopez Student Housing');

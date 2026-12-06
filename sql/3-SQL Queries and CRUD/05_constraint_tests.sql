@@ -1,5 +1,5 @@
 insert into person
-values (134, 'Test User', 'maria.lopez@example.com', '(480) 555-0000');
+values (134, 'Test User', 'maria@example.com', '(480) 555-0000');
 
 insert into property
 values (26, null, '500 S Mill Ave', 'Tempe', 'AZ', '85281', 'condo', 2015);
