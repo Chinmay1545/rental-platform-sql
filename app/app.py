@@ -32,6 +32,7 @@ NAV_LINKS = {
         ("Browse Units", "tenant_units"),
         ("My Leases", "tenant_leases"),
         ("Maintenance Requests", "tenant_requests"),
+        ("My Reviews", "tenant_reviews"),
     ],
     "landlord": [],
 }
@@ -314,6 +315,67 @@ def tenant_requests():
         (tenant_id,),
     )
     return render_template("tenant_requests.html", units=units, requests=requests_list)
+
+
+@app.route("/tenant/reviews", methods=["GET", "POST"])
+@login_required("tenant")
+def tenant_reviews():
+    tenant_id = session["person_id"]
+    leased = db.query(
+        "select distinct property.property_id, address, city "
+        "from signs, lease, property "
+        "where signs.tenant_id = %s "
+        "and signs.lease_id = lease.lease_id "
+        "and lease.property_id = property.property_id "
+        "order by address",
+        (tenant_id,),
+    )
+    reviews = db.query(
+        "select review.property_id, address, city, rating, comment, review_date "
+        "from review, property "
+        "where review.property_id = property.property_id "
+        "and tenant_id = %s "
+        "order by review_date desc",
+        (tenant_id,),
+    )
+    reviewed = [r["property_id"] for r in reviews]
+    if request.method == "POST":
+        property_id = to_int(request.form.get("property_id"))
+        rating = to_int(request.form.get("rating"))
+        comment = request.form.get("comment", "").strip()
+        if property_id not in [p["property_id"] for p in leased]:
+            flash("You can only review a property you have leased.", "error")
+        elif property_id in reviewed:
+            flash("You have already reviewed this property.", "error")
+        elif rating is None or not 1 <= rating <= 5:
+            flash("Rating must be between 1 and 5.", "error")
+        elif len(comment) > 200:
+            flash("Comment must be 200 characters or less.", "error")
+        else:
+            db.execute(
+                "insert into review values (%s, %s, %s, %s, %s)",
+                (tenant_id, property_id, rating, comment or None, date.today()),
+            )
+            flash("Review posted.", "success")
+        return redirect(url_for("tenant_reviews"))
+    can_review = [p for p in leased if p["property_id"] not in reviewed]
+    return render_template("reviews.html", reviews=reviews, can_review=can_review)
+
+
+@app.route("/tenant/reviews/<int:property_id>/delete", methods=["POST"])
+@login_required("tenant")
+def delete_review(property_id):
+    params = (session["person_id"], property_id)
+    if db.query(
+        "select rating from review where tenant_id = %s and property_id = %s",
+        params,
+        one=True,
+    ):
+        db.execute("delete from review where tenant_id = %s and property_id = %s", params)
+        flash("Review deleted.", "success")
+    else:
+        flash("That review does not exist.", "error")
+    return redirect(url_for("tenant_reviews"))
 
 
 @app.errorhandler(403)

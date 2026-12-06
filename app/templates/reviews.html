@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}My Reviews - Student Rental Platform{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>My Reviews</h1>
+</section>
+<section class="card">
+  <h2>Write a review</h2>
+  {% if can_review %}
+  <form method="post">
+    <label for="property_id">Property</label>
+    <select id="property_id" name="property_id" required>
+      {% for p in can_review %}
+      <option value="{{ p.property_id }}">{{ p.address }}, {{ p.city }}</option>
+      {% endfor %}
+    </select>
+    <label for="rating">Rating</label>
+    <select id="rating" name="rating" required>
+      {% for n in range(5, 0, -1) %}
+      <option value="{{ n }}">{{ n }} / 5</option>
+      {% endfor %}
+    </select>
+    <label for="comment">Comment (optional)</label>
+    <textarea id="comment" name="comment" maxlength="200"></textarea>
+    <button type="submit" class="button">Post review</button>
+  </form>
+  {% else %}
+  <p class="muted">There are no properties for you to review. You can review a property once you have leased there, one review per property.</p>
+  {% endif %}
+</section>
+<section class="card">
+  <h2>Reviews I wrote</h2>
+  {% if reviews %}
+  <div class="table-wrap">
+    <table>
+      <tr><th>Property</th><th>Rating</th><th>Comment</th><th>Date</th><th></th></tr>
+      {% for r in reviews %}
+      <tr>
+        <td><a href="{{ url_for('tenant_property', property_id=r.property_id) }}">{{ r.address }}, {{ r.city }}</a></td>
+        <td>{{ r.rating }} / 5</td>
+        <td>{{ r.comment or "-" }}</td>
+        <td>{{ r.review_date }}</td>
+        <td>
+          <form method="post" action="{{ url_for('delete_review', property_id=r.property_id) }}">
+            <button type="submit" class="button button-small">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">You have not written any reviews.</p>
+  {% endif %}
+</section>
+{% endblock %}
