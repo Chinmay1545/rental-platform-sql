@@ -423,7 +423,7 @@ def new_property():
     form = request.form
     if request.method == "POST":
         address = form.get("address", "").strip()
-        city = form.get("city", "").strip()
+        city = form.get("city", "").strip().title()
         state = form.get("state", "").strip().upper()
         zip_code = form.get("zip", "").strip()
         year_built = form.get("year_built", "").strip()
@@ -469,16 +469,16 @@ def new_unit(property_id):
         bathrooms = to_positive(form.get("bathrooms"), 99.9, 1)
         sqft = form.get("sqft", "").strip()
         rent = to_positive(form.get("rent"))
-        if not unit_no or len(unit_no) > 10:
-            flash("Unit number is required and must be 10 characters or less.", "error")
+        if not 0 < len(unit_no) <= 10 or not unit_no.replace("-", "").isalnum():
+            flash("Unit number must be 1 to 10 letters, numbers or hyphens.", "error")
         elif bedrooms is None or not 0 <= bedrooms <= 20:
             flash("Bedrooms must be a whole number from 0 to 20.", "error")
         elif bathrooms is None:
-            flash("Bathrooms must be a number greater than 0.", "error")
+            flash("Bathrooms must be a number greater than 0 and at most 99.9.", "error")
         elif sqft and not 0 < (to_int(sqft) or 0) <= 100000:
-            flash("Square feet must be a whole number greater than 0.", "error")
+            flash("Square feet must be a whole number from 1 to 100,000.", "error")
         elif rent is None:
-            flash("Rent must be a number greater than 0.", "error")
+            flash("Rent must be a number greater than 0 and at most 999,999.99.", "error")
         elif form.get("status") not in UNIT_STATUSES:
             flash("Choose a unit status.", "error")
         elif db.query(
@@ -516,7 +516,7 @@ def edit_unit(property_id, unit_no):
         rent = to_positive(request.form.get("rent"))
         status = request.form.get("status")
         if rent is None:
-            flash("Rent must be a number greater than 0.", "error")
+            flash("Rent must be a number greater than 0 and at most 999,999.99.", "error")
         elif status not in UNIT_STATUSES:
             flash("Choose a unit status.", "error")
         elif status == "available" and db.query(
@@ -544,6 +544,11 @@ def edit_unit(property_id, unit_no):
 def delete_unit(property_id, unit_no):
     own_property(property_id)
     params = (property_id, unit_no)
+    if not db.query(
+        "select unit_no from unit where property_id = %s and unit_no = %s", params, one=True
+    ):
+        flash("That unit does not exist.", "error")
+        return redirect(url_for("landlord_properties"))
     history = db.query(
         "select count(*) as n from lease where property_id = %s and unit_no = %s",
         params,
@@ -625,10 +630,14 @@ def resolve_request(request_id):
         resolved_date = date.fromisoformat(request.form.get("resolved_date", ""))
     except ValueError:
         resolved_date = None
-    if resolved_date is None or resolved_date < row["submitted_date"]:
+    if resolved_date is None:
+        flash("Enter a valid resolved date.", "error")
+    elif resolved_date < row["submitted_date"]:
         flash(f"Resolved date must be on or after {row['submitted_date']}.", "error")
+    elif resolved_date > date.today():
+        flash("Resolved date cannot be in the future.", "error")
     elif cost and to_positive(cost) is None:
-        flash("Cost must be greater than 0, or left empty.", "error")
+        flash("Cost must be greater than 0 and at most 999,999.99, or left empty.", "error")
     else:
         db.execute(
             "update maintenance_request "
