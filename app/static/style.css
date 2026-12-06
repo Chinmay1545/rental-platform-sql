@@ -354,8 +354,13 @@ form .button-small {
   font-size: 0.85rem;
 }
 
+td form {
+  display: inline;
+}
+
 .inline-form {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
   align-items: center;
   margin: 0 0 0.4rem;
@@ -363,7 +368,7 @@ form .button-small {
 
 .inline-form input,
 .inline-form select {
-  width: auto;
+  width: 8.5rem;
   margin: 0;
   padding: 0.3rem 0.5rem;
   font-size: 0.85rem;
