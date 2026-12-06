@@ -28,7 +28,7 @@ app.config["DATABASE_URL"] = os.environ["DATABASE_URL"]
 app.teardown_appcontext(db.close_db)
 
 NAV_LINKS = {
-    "tenant": [("Browse Units", "tenant_units")],
+    "tenant": [("Browse Units", "tenant_units"), ("My Leases", "tenant_leases")],
     "landlord": [],
 }
 
@@ -224,6 +224,36 @@ def tenant_property(property_id):
     return render_template(
         "property.html", prop=prop, units=units, reviews=reviews, stats=stats
     )
+
+
+@app.route("/tenant/leases")
+@login_required("tenant")
+def tenant_leases():
+    tenant_id = session["person_id"]
+    leases = db.query(
+        "select lease.lease_id, address, city, lease.unit_no, start_date, end_date, "
+        "monthly_rent, deposit, lease.status "
+        "from signs, lease, property "
+        "where signs.tenant_id = %s "
+        "and signs.lease_id = lease.lease_id "
+        "and lease.property_id = property.property_id "
+        "order by start_date desc",
+        (tenant_id,),
+    )
+    rows = db.query(
+        "select other.lease_id, name "
+        "from signs mine, signs other, person "
+        "where mine.tenant_id = %s "
+        "and mine.lease_id = other.lease_id "
+        "and other.tenant_id <> %s "
+        "and other.tenant_id = person.person_id "
+        "order by name",
+        (tenant_id, tenant_id),
+    )
+    roommates = {}
+    for row in rows:
+        roommates.setdefault(row["lease_id"], []).append(row["name"])
+    return render_template("leases.html", leases=leases, roommates=roommates)
 
 
 @app.errorhandler(403)
