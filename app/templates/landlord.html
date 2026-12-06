@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Landlord - Student Rental Platform{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Welcome, {{ session.name }}</h1>
+  {% if company_name %}
+  <p class="muted">{{ company_name }}</p>
+  {% endif %}
+</section>
+{% include "_upcoming.html" %}
+{% endblock %}
