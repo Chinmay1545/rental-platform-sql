@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Maintenance Dashboard - Student Rental Platform{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Maintenance Dashboard</h1>
+  <p class="muted">Open and in progress requests come first, most urgent at the top.</p>
+</section>
+<section class="card">
+  {% if requests %}
+  <div class="table-wrap">
+    <table>
+      <tr><th>Unit</th><th>Tenant</th><th>Description</th><th>Category</th><th>Urgency</th><th>Submitted</th><th>Status</th></tr>
+      {% for r in requests %}
+      <tr>
+        <td>{{ r.address }}, {{ r.unit_no }}</td>
+        <td>{{ r.name }}</td>
+        <td>{{ r.description }}</td>
+        <td>{{ r.ai_category or "-" }}</td>
+        <td><span class="tag">{{ r.ai_urgency or "-" }}</span></td>
+        <td>{{ r.submitted_date }}</td>
+        <td>
+          {% if r.status == "resolved" %}
+          resolved {{ r.resolved_date }}<br>
+          <span class="muted">cost {{ r.cost | money }}</span>
+          {% else %}
+          <form method="post" class="inline-form" action="{{ url_for('update_request_status', request_id=r.request_id) }}">
+            <select name="status">
+              <option value="open" {% if r.status == "open" %}selected{% endif %}>open</option>
+              <option value="in_progress" {% if r.status == "in_progress" %}selected{% endif %}>in progress</option>
+            </select>
+            <button type="submit" class="button button-small">Update</button>
+          </form>
+          <form method="post" class="inline-form" action="{{ url_for('resolve_request', request_id=r.request_id) }}">
+            <input type="date" name="resolved_date" value="{{ today }}" min="{{ r.submitted_date }}" required>
+            <input type="number" name="cost" min="0.01" step="0.01" placeholder="Cost">
+            <button type="submit" class="button button-small">Resolve</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No maintenance requests on your properties.</p>
+  {% endif %}
+</section>
+{% endblock %}

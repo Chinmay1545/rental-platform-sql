@@ -34,7 +34,10 @@ NAV_LINKS = {
         ("Maintenance Requests", "tenant_requests"),
         ("My Reviews", "tenant_reviews"),
     ],
-    "landlord": [("My Properties", "landlord_properties")],
+    "landlord": [
+        ("My Properties", "landlord_properties"),
+        ("Maintenance Dashboard", "landlord_requests"),
+    ],
 }
 
 PROPERTY_TYPES = ["apartment", "house", "townhouse", "condo"]
@@ -548,6 +551,85 @@ def delete_unit(property_id, unit_no):
         db.execute("delete from unit where property_id = %s and unit_no = %s", params)
         flash(f"Unit {unit_no} deleted.", "success")
     return redirect(url_for("landlord_properties"))
+
+
+@app.route("/landlord/requests")
+@login_required("landlord")
+def landlord_requests():
+    requests_list = db.query(
+        "select request_id, address, maintenance_request.unit_no, name, description, "
+        "maintenance_request.status, submitted_date, resolved_date, cost, ai_category, ai_urgency "
+        "from maintenance_request, property, person "
+        "where maintenance_request.property_id = property.property_id "
+        "and maintenance_request.tenant_id = person.person_id "
+        "and landlord_id = %s "
+        "order by case maintenance_request.status when 'open' then 1 when 'in_progress' then 2 else 3 end, "
+        "case ai_urgency when 'emergency' then 1 when 'high' then 2 when 'medium' then 3 else 4 end, "
+        "submitted_date desc",
+        (session["person_id"],),
+    )
+    return render_template("landlord_requests.html", requests=requests_list, today=date.today())
+
+
+def own_open_request(request_id):
+    row = db.query(
+        "select submitted_date, maintenance_request.status "
+        "from maintenance_request, property "
+        "where maintenance_request.property_id = property.property_id "
+        "and request_id = %s "
+        "and landlord_id = %s",
+        (request_id, session["person_id"]),
+        one=True,
+    )
+    if row is None:
+        abort(403)
+    if row["status"] == "resolved":
+        flash("That request is already resolved.", "error")
+        return None
+    return row
+
+
+@app.route("/landlord/requests/<int:request_id>/status", methods=["POST"])
+@login_required("landlord")
+def update_request_status(request_id):
+    status = request.form.get("status")
+    if own_open_request(request_id) is None:
+        pass
+    elif status not in ["open", "in_progress"]:
+        flash("Status must be open or in progress.", "error")
+    else:
+        db.execute(
+            "update maintenance_request set status = %s where request_id = %s",
+            (status, request_id),
+        )
+        flash(f"Request {request_id} marked {status.replace('_', ' ')}.", "success")
+    return redirect(url_for("landlord_requests"))
+
+
+@app.route("/landlord/requests/<int:request_id>/resolve", methods=["POST"])
+@login_required("landlord")
+def resolve_request(request_id):
+    row = own_open_request(request_id)
+    cost = request.form.get("cost", "").strip()
+    try:
+        resolved_date = date.fromisoformat(request.form.get("resolved_date", ""))
+    except ValueError:
+        resolved_date = None
+    if row is None:
+        pass
+    elif resolved_date is None or resolved_date < row["submitted_date"]:
+        flash(f"Resolved date must be on or after {row['submitted_date']}.", "error")
+    elif cost and to_positive(cost) is None:
+        flash("Cost must be greater than 0, or left empty.", "error")
+    else:
+        db.execute(
+            "update maintenance_request "
+            "set status = 'resolved', resolved_date = %s, cost = %s "
+            "where request_id = %s",
+            (resolved_date, to_positive(cost), request_id),
+        )
+        flash(f"Request {request_id} resolved.", "success")
+    return redirect(url_for("landlord_requests"))
 
 
 @app.errorhandler(403)
