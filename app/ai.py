@@ -3,8 +3,8 @@ import re
 CATEGORY_RULES = [
     ("electrical", {"outlet", "light", "lights", "breaker", "wiring", "switch", "sparks", "burning"}),
     ("appliance", {"dishwasher", "refrigerator", "fridge", "washer", "dryer", "oven", "stove", "microwave", "disposal"}),
-    ("hvac", {"ac", "hvac", "thermostat", "filter", "vent", "vents", "furnace", "heating"}),
-    ("pest", {"cockroach", "cockroaches", "roaches", "ants", "scorpion", "mice", "bugs", "pest", "pests"}),
+    ("hvac", {"ac", "hvac", "thermostat", "filter", "vent", "vents", "furnace", "heating", "heat", "conditioner", "conditioning"}),
+    ("pest", {"cockroach", "cockroaches", "roaches", "ants", "scorpion", "mice", "bugs", "pest", "pests", "roach", "mouse", "rats", "termites"}),
     ("plumbing", {"sink", "toilet", "drain", "pipe", "faucet", "leak", "leaking", "leaks", "heater", "shower", "flooding"}),
     ("structural", {"door", "lock", "window", "ceiling", "wall", "floor", "roof"}),
 ]
@@ -31,7 +31,7 @@ def classify_request(description):
     return first_match(words, CATEGORY_RULES, "other"), first_match(words, URGENCY_RULES, "medium")
 
 
-def predict_rent(city, bedrooms, bathrooms, sqft):
+def predict_rent(city, bedrooms):
     base = BASE_RENT.get(bedrooms, 2500 + 500 * (bedrooms - 4))
     rent = base * CITY_FACTOR.get(city.strip().lower(), 1.00)
     return round(rent / 5) * 5

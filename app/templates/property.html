@@ -7,6 +7,7 @@
 </section>
 <section class="card">
   <h2>Units</h2>
+  {% if units %}
   <div class="table-wrap">
     <table>
       <tr><th>Unit</th><th>Beds</th><th>Baths</th><th>Sqft</th><th>Rent</th><th>Predicted</th><th>Status</th></tr>
@@ -23,6 +24,9 @@
       {% endfor %}
     </table>
   </div>
+  {% else %}
+  <p class="muted">No units yet.</p>
+  {% endif %}
 </section>
 <section class="card">
   <h2>Reviews</h2>
@@ -36,7 +40,7 @@
         <td>{{ r.rating }} / 5</td>
         <td>{{ r.comment or "-" }}</td>
         <td>{{ r.name }}</td>
-        <td>{{ r.review_date }}</td>
+        <td class="nowrap">{{ r.review_date }}</td>
       </tr>
       {% endfor %}
     </table>

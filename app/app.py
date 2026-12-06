@@ -42,6 +42,12 @@ NAV_LINKS = {
 
 PROPERTY_TYPES = ["apartment", "house", "townhouse", "condo"]
 UNIT_STATUSES = ["available", "occupied", "maintenance"]
+NAV_PARENT = {
+    "tenant_property": "tenant_units",
+    "new_property": "landlord_properties",
+    "new_unit": "landlord_properties",
+    "edit_unit": "landlord_properties",
+}
 
 DB_ERROR_MESSAGES = [
     (psycopg2.OperationalError, "Could not reach the database. Please try again."),
@@ -69,7 +75,10 @@ def login_required(role=None):
 
 @app.context_processor
 def inject_nav_links():
-    return {"nav_links": NAV_LINKS.get(session.get("role"), [])}
+    return {
+        "nav_links": NAV_LINKS.get(session.get("role"), []),
+        "active": NAV_PARENT.get(request.endpoint, request.endpoint),
+    }
 
 
 @app.template_filter("money")
@@ -242,7 +251,7 @@ def tenant_property(property_id):
 def tenant_leases():
     tenant_id = session["person_id"]
     leases = db.query(
-        "select lease.lease_id, address, city, lease.unit_no, start_date, end_date, "
+        "select lease.lease_id, lease.property_id, address, city, lease.unit_no, start_date, end_date, "
         "monthly_rent, deposit, lease.status "
         "from signs, lease, property "
         "where signs.tenant_id = %s "
@@ -310,7 +319,7 @@ def tenant_requests():
                 ),
             )
             flash(f"Request submitted. Tagged as {category}, {urgency} urgency.", "success")
-        return redirect(url_for("tenant_requests"))
+            return redirect(url_for("tenant_requests"))
     requests_list = db.query(
         "select description, address, maintenance_request.unit_no, "
         "maintenance_request.status, submitted_date, resolved_date, ai_category, ai_urgency "
@@ -320,7 +329,9 @@ def tenant_requests():
         "order by submitted_date desc, request_id desc",
         (tenant_id,),
     )
-    return render_template("tenant_requests.html", units=units, requests=requests_list)
+    return render_template(
+        "tenant_requests.html", units=units, requests=requests_list, form=request.form
+    )
 
 
 @app.route("/tenant/reviews", methods=["GET", "POST"])
@@ -333,6 +344,7 @@ def tenant_reviews():
         "where signs.tenant_id = %s "
         "and signs.lease_id = lease.lease_id "
         "and lease.property_id = property.property_id "
+        "and lease.status in ('active', 'ended') "
         "order by address",
         (tenant_id,),
     )
@@ -363,9 +375,11 @@ def tenant_reviews():
                 (tenant_id, property_id, rating, comment or None, date.today()),
             )
             flash("Review posted.", "success")
-        return redirect(url_for("tenant_reviews"))
+            return redirect(url_for("tenant_reviews"))
     can_review = [p for p in leased if p["property_id"] not in reviewed]
-    return render_template("reviews.html", reviews=reviews, can_review=can_review)
+    return render_template(
+        "reviews.html", reviews=reviews, can_review=can_review, form=request.form
+    )
 
 
 @app.route("/tenant/reviews/<int:property_id>/delete", methods=["POST"])
@@ -422,7 +436,7 @@ def new_property():
     form = request.form
     if request.method == "POST":
         address = form.get("address", "").strip()
-        city = form.get("city", "").strip()
+        city = form.get("city", "").strip().title()
         state = form.get("state", "").strip().upper()
         zip_code = form.get("zip", "").strip()
         year_built = form.get("year_built", "").strip()
@@ -468,16 +482,16 @@ def new_unit(property_id):
         bathrooms = to_positive(form.get("bathrooms"), 99.9, 1)
         sqft = form.get("sqft", "").strip()
         rent = to_positive(form.get("rent"))
-        if not unit_no or len(unit_no) > 10:
-            flash("Unit number is required and must be 10 characters or less.", "error")
+        if not 0 < len(unit_no) <= 10 or not unit_no.replace("-", "").isalnum():
+            flash("Unit number must be 1 to 10 letters, numbers or hyphens.", "error")
         elif bedrooms is None or not 0 <= bedrooms <= 20:
             flash("Bedrooms must be a whole number from 0 to 20.", "error")
         elif bathrooms is None:
-            flash("Bathrooms must be a number greater than 0.", "error")
+            flash("Bathrooms must be a number greater than 0 and at most 99.9.", "error")
         elif sqft and not 0 < (to_int(sqft) or 0) <= 100000:
-            flash("Square feet must be a whole number greater than 0.", "error")
+            flash("Square feet must be a whole number from 1 to 100,000.", "error")
         elif rent is None:
-            flash("Rent must be a number greater than 0.", "error")
+            flash("Rent must be a number greater than 0 and at most 999,999.99.", "error")
         elif form.get("status") not in UNIT_STATUSES:
             flash("Choose a unit status.", "error")
         elif db.query(
@@ -487,7 +501,7 @@ def new_unit(property_id):
         ):
             flash(f"Unit {unit_no} already exists in this property.", "error")
         else:
-            predicted = ai.predict_rent(prop["city"], bedrooms, bathrooms, to_int(sqft))
+            predicted = ai.predict_rent(prop["city"], bedrooms)
             db.execute(
                 "insert into unit values (%s, %s, %s, %s, %s, %s, %s, %s)",
                 (property_id, unit_no, bedrooms, bathrooms, to_int(sqft), rent, form["status"], predicted),
@@ -515,9 +529,16 @@ def edit_unit(property_id, unit_no):
         rent = to_positive(request.form.get("rent"))
         status = request.form.get("status")
         if rent is None:
-            flash("Rent must be a number greater than 0.", "error")
+            flash("Rent must be a number greater than 0 and at most 999,999.99.", "error")
         elif status not in UNIT_STATUSES:
             flash("Choose a unit status.", "error")
+        elif status == "available" and db.query(
+            "select lease_id from lease "
+            "where property_id = %s and unit_no = %s and status = 'active'",
+            (property_id, unit_no),
+            one=True,
+        ):
+            flash(f"Unit {unit_no} has an active lease and cannot be marked available.", "error")
         else:
             db.execute(
                 "update unit set rent = %s, status = %s "
@@ -536,6 +557,11 @@ def edit_unit(property_id, unit_no):
 def delete_unit(property_id, unit_no):
     own_property(property_id)
     params = (property_id, unit_no)
+    if not db.query(
+        "select unit_no from unit where property_id = %s and unit_no = %s", params, one=True
+    ):
+        flash("That unit does not exist.", "error")
+        return redirect(url_for("landlord_properties"))
     history = db.query(
         "select count(*) as n from lease where property_id = %s and unit_no = %s",
         params,
@@ -617,10 +643,14 @@ def resolve_request(request_id):
         resolved_date = date.fromisoformat(request.form.get("resolved_date", ""))
     except ValueError:
         resolved_date = None
-    if resolved_date is None or resolved_date < row["submitted_date"]:
+    if resolved_date is None:
+        flash("Enter a valid resolved date.", "error")
+    elif resolved_date < row["submitted_date"]:
         flash(f"Resolved date must be on or after {row['submitted_date']}.", "error")
+    elif resolved_date > date.today():
+        flash("Resolved date cannot be in the future.", "error")
     elif cost and to_positive(cost) is None:
-        flash("Cost must be greater than 0, or left empty.", "error")
+        flash("Cost must be greater than 0 and at most 999,999.99, or left empty.", "error")
     else:
         db.execute(
             "update maintenance_request "
@@ -632,16 +662,28 @@ def resolve_request(request_id):
     return redirect(url_for("landlord_requests"))
 
 
+def error_page(title, message, code):
+    return render_template("error.html", title=title, message=message), code
+
+
 @app.errorhandler(403)
 def forbidden(error):
-    return (
-        render_template(
-            "error.html",
-            title="Access denied",
-            message="You do not have permission to view this page.",
-        ),
-        403,
-    )
+    return error_page("Access denied", "You do not have permission to view this page.", 403)
+
+
+@app.errorhandler(404)
+def not_found(error):
+    return error_page("Page not found", "That page does not exist.", 404)
+
+
+@app.errorhandler(405)
+def not_allowed(error):
+    return error_page("Page not found", "That page cannot be opened directly.", 405)
+
+
+@app.errorhandler(500)
+def server_error(error):
+    return error_page("Something went wrong", "Please go back and try again.", 500)
 
 
 @app.errorhandler(psycopg2.Error)
@@ -658,11 +700,4 @@ def database_error(error):
         request.method == "POST" or back.path != request.path
     ):
         return redirect(request.referrer)
-    return (
-        render_template(
-            "error.html",
-            title="Something went wrong",
-            message="The page could not be loaded.",
-        ),
-        500,
-    )
+    return error_page("Something went wrong", "The page could not be loaded.", 500)

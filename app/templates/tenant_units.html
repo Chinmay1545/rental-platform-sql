@@ -5,7 +5,7 @@
   <h1>Browse Units</h1>
 </section>
 <section class="card">
-  <form method="get" class="filters">
+  <form method="get" class="filters" novalidate>
     <div>
       <label for="city">City</label>
       <select id="city" name="city">
@@ -24,7 +24,7 @@
       <input type="number" id="min_bedrooms" name="min_bedrooms" min="0" value="{{ min_bedrooms }}">
     </div>
     <div>
-      <button type="submit" class="button" style="margin-bottom: 1rem">Search</button>
+      <button type="submit" class="button">Search</button>
     </div>
   </form>
 </section>

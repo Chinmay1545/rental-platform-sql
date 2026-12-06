@@ -112,16 +112,16 @@ request_id,tenant_id,property_id,unit_no,description,status,submitted_date,resol
 111,38,19,103,Outlet in the bedroom stopped working,resolved,2025-06-19,2025-06-24,167,electrical,low
 112,114,20,101,"Water heater stopped working, no hot water",resolved,2026-05-16,2026-05-19,170,plumbing,high
 113,57,20,101,Scorpion found in the bathroom,resolved,2026-09-27,2026-09-30,167,pest,high
-114,57,20,101,Dishwasher does not drain,in_progress,2026-11-05,,,appliance,low
+114,57,20,101,Dishwasher does not drain,open,2026-11-05,,,appliance,low
 115,57,20,101,AC is blowing warm air,in_progress,2026-10-16,,,hvac,high
-116,92,20,102,Seeing cockroaches in the kitchen,resolved,2026-08-15,2026-08-20,80,pest,medium
+116,92,20,102,Seeing cockroaches in the kitchen,open,2026-08-15,,,pest,medium
 117,58,20,103,"Water heater stopped working, no hot water",resolved,2024-08-30,2024-09-01,126,plumbing,high
 118,124,20,103,Ants coming in through the patio door,resolved,2024-11-17,2024-11-25,89,pest,low
 119,20,20,103,Ants coming in through the patio door,resolved,2026-01-29,2026-02-10,139,pest,low
 120,20,20,103,Mailbox key is missing,resolved,2025-08-10,2025-08-18,49,other,low
 121,20,20,103,Smoke detector keeps chirping,resolved,2025-11-18,2025-11-20,77,other,medium
 122,62,20,103,Refrigerator is not cooling,resolved,2026-08-13,2026-08-15,588,appliance,high
-123,86,20,104,AC is blowing warm air,resolved,2026-10-16,2026-10-17,395,hvac,high
+123,86,20,104,AC is blowing warm air,open,2026-10-16,,,hvac,high
 124,76,21,A,Washer leaks water during the spin cycle,resolved,2026-03-12,2026-03-15,499,appliance,medium
 125,55,21,A,Ants coming in through the patio door,resolved,2026-08-20,2026-09-03,162,pest,low
 126,55,21,A,Oven does not heat up,resolved,2026-08-12,2026-08-14,86,appliance,medium

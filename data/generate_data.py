@@ -224,6 +224,17 @@ def write(name, header, rows):
     print(f"{name}: {len(rows)} rows")
 
 
+TEST_EMAILS = {1: "karl@example.com", 2: "danny@example.com", 3: "charles@example.com", 4: "william@example.com",
+               13: "thomas@example.com", 14: "jared@example.com", 16: "amanda@example.com", 21: "elizabeth@example.com",
+               57: "ricky@example.com"}
+for pid, email in TEST_EMAILS.items():
+    people[pid - 1][2] = email
+
+OPEN_REQUESTS = {114, 116, 123}
+for r in requests:
+    if r[0] in OPEN_REQUESTS:
+        r[5], r[7], r[8] = "open", "", ""
+
 write("person.csv", ["person_id", "name", "email", "phone"], people)
 write("tenant.csv", ["person_id", "university"], tenants)
 write("landlord.csv", ["person_id", "company_name"], landlords)

@@ -7,15 +7,15 @@
 <section class="card">
   <h2>New request</h2>
   {% if units %}
-  <form method="post">
+  <form method="post" novalidate>
     <label for="unit">Unit</label>
     <select id="unit" name="unit" required>
       {% for u in units %}
-      <option value="{{ u.property_id }}|{{ u.unit_no }}">{{ u.address }}, unit {{ u.unit_no }}</option>
+      <option value="{{ u.property_id }}|{{ u.unit_no }}" {% if form.unit == u.property_id ~ "|" ~ u.unit_no %}selected{% endif %}>{{ u.address }}, unit {{ u.unit_no }}</option>
       {% endfor %}
     </select>
     <label for="description">Description</label>
-    <textarea id="description" name="description" maxlength="200" required></textarea>
+    <textarea id="description" name="description" maxlength="200" required>{{ form.description }}</textarea>
     <button type="submit" class="button">Submit request</button>
   </form>
   {% else %}
@@ -31,12 +31,12 @@
       {% for r in requests %}
       <tr>
         <td>{{ r.description }}</td>
-        <td>{{ r.address }}, {{ r.unit_no }}</td>
-        <td><span class="tag">{{ r.status }}</span></td>
-        <td>{{ r.submitted_date }}</td>
-        <td>{{ r.resolved_date or "-" }}</td>
+        <td class="nowrap">{{ r.address }}, {{ r.unit_no }}</td>
+        <td><span class="tag">{{ r.status | replace("_", " ") }}</span></td>
+        <td class="nowrap">{{ r.submitted_date }}</td>
+        <td class="nowrap">{{ r.resolved_date or "-" }}</td>
         <td>{{ r.ai_category or "-" }}</td>
-        <td>{{ r.ai_urgency or "-" }}</td>
+        <td><span class="tag tag-{{ r.ai_urgency }}">{{ r.ai_urgency or "-" }}</span></td>
       </tr>
       {% endfor %}
     </table>
