@@ -25,6 +25,8 @@ Open http://127.0.0.1:5001.
 - If your PostgreSQL needs a username or password, edit `DATABASE_URL` in `.env`, for example
   `postgresql://user:password@localhost/rental_platform`.
 - `SECRET_KEY` in `.env` can be any random string.
+- Optional: set `ANTHROPIC_API_KEY` in `.env` to turn on the AI features, which use the Claude API.
+  Without a key the app still works and uses built-in keyword rules and a rent formula instead.
 - Port 5001 is used because macOS uses port 5000 for AirPlay.
 - To start over with fresh data, run `dropdb rental_platform` and repeat the first three commands.
 
@@ -68,10 +70,12 @@ Landlords
 
 AI (`app/ai.py`)
 
-- `classify_request(description)` scans a maintenance request for keywords and assigns a
-  category and an urgency.
-- `predict_rent(city, bedrooms)` predicts a fair rent for a new unit from the number of
-  bedrooms and the city.
+- `classify_request` sends a new maintenance request to the Claude API, which returns a
+  category, an urgency and a one-line reason.
+- `predict_rent` looks up comparable units in the database, sends them to the Claude API, and
+  gets back a fair rent for a new unit with a one-line explanation.
+- Without an API key, or if a call fails, both fall back to keyword rules and a formula based
+  on bedrooms and city, so the app always works.
 
 ## Test accounts
 

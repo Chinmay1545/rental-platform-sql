@@ -303,7 +303,7 @@ def tenant_requests():
         elif not description or len(description) > 200:
             flash("Description is required and must be 200 characters or less.", "error")
         else:
-            category, urgency = ai.classify_request(description)
+            category, urgency, reason = ai.classify_request(description)
             db.execute(
                 "insert into maintenance_request "
                 "values (%s, %s, %s, %s, %s, 'open', %s, null, null, %s, %s)",
@@ -318,7 +318,8 @@ def tenant_requests():
                     urgency,
                 ),
             )
-            flash(f"Request submitted. Tagged as {category}, {urgency} urgency.", "success")
+            message = f"Request submitted. Tagged as {category}, {urgency} urgency."
+            flash(f"{message} {reason}" if reason else message, "success")
             return redirect(url_for("tenant_requests"))
     requests_list = db.query(
         "select description, address, maintenance_request.unit_no, "
@@ -501,12 +502,15 @@ def new_unit(property_id):
         ):
             flash(f"Unit {unit_no} already exists in this property.", "error")
         else:
-            predicted = ai.predict_rent(prop["city"], bedrooms)
+            units = "select city, bedrooms, bathrooms, sqft, rent from property, unit where property.property_id = unit.property_id"
+            comparables = db.query(units + " and city = %s", (prop["city"],)) or db.query(units)
+            predicted, reason = ai.predict_rent(prop["city"], bedrooms, bathrooms, to_int(sqft), comparables)
             db.execute(
                 "insert into unit values (%s, %s, %s, %s, %s, %s, %s, %s)",
                 (property_id, unit_no, bedrooms, bathrooms, to_int(sqft), rent, form["status"], predicted),
             )
-            flash(f"Unit {unit_no} added. Predicted rent is ${predicted:,.2f}.", "success")
+            message = f"Unit {unit_no} added. Predicted rent is ${predicted:,.2f}."
+            flash(f"{message} {reason}" if reason else message, "success")
             return redirect(url_for("landlord_properties"))
     return render_template("unit_form.html", form=form, prop=prop, statuses=UNIT_STATUSES)
 
