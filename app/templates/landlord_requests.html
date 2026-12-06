@@ -8,15 +8,13 @@
   {% if requests %}
   <div class="table-wrap">
     <table>
-      <tr><th>Unit</th><th>Tenant</th><th>Description</th><th>Category</th><th>Urgency</th><th>Submitted</th><th>Status</th></tr>
+      <tr><th>Tenant</th><th>Description</th><th>AI tag</th><th>Submitted</th><th>Status</th></tr>
       {% for r in requests %}
       <tr>
-        <td>{{ r.address }}, {{ r.unit_no }}</td>
-        <td>{{ r.name }}</td>
+        <td>{{ r.name }}<br><span class="muted">{{ r.address }}, {{ r.unit_no }}</span></td>
         <td>{{ r.description }}</td>
-        <td>{{ r.ai_category or "-" }}</td>
-        <td><span class="tag">{{ r.ai_urgency or "-" }}</span></td>
-        <td>{{ r.submitted_date }}</td>
+        <td><span class="tag tag-{{ r.ai_urgency }}">{{ r.ai_urgency or "-" }}</span><br><span class="muted">{{ r.ai_category or "-" }}</span></td>
+        <td class="nowrap">{{ r.submitted_date }}</td>
         <td>
           {% if r.status == "resolved" %}
           resolved {{ r.resolved_date }}<br>
@@ -29,8 +27,8 @@
             </select>
             <button type="submit" class="button button-small">Update</button>
           </form>
-          <form method="post" class="inline-form" action="{{ url_for('resolve_request', request_id=r.request_id) }}">
-            <input type="date" name="resolved_date" value="{{ today }}" min="{{ r.submitted_date }}" required>
+          <form method="post" class="inline-form" action="{{ url_for('resolve_request', request_id=r.request_id) }}" novalidate>
+            <input type="date" name="resolved_date" value="{{ today }}" min="{{ r.submitted_date }}" max="{{ today }}" required>
             <input type="number" name="cost" min="0.01" step="0.01" placeholder="Cost">
             <button type="submit" class="button button-small">Resolve</button>
           </form>

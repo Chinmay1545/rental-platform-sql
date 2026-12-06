@@ -11,10 +11,10 @@
       <tr><th>Address</th><th>Unit</th><th>Start</th><th>End</th><th>Rent</th><th>Deposit</th><th>Status</th><th>Roommates</th></tr>
       {% for l in leases %}
       <tr>
-        <td>{{ l.address }}, {{ l.city }}</td>
+        <td><a href="{{ url_for('tenant_property', property_id=l.property_id) }}">{{ l.address }}, {{ l.city }}</a></td>
         <td>{{ l.unit_no }}</td>
-        <td>{{ l.start_date }}</td>
-        <td>{{ l.end_date }}</td>
+        <td class="nowrap">{{ l.start_date }}</td>
+        <td class="nowrap">{{ l.end_date }}</td>
         <td>{{ l.monthly_rent | money }}</td>
         <td>{{ l.deposit | money }}</td>
         <td><span class="tag {% if l.status == 'active' %}tag-good{% endif %}">{{ l.status }}</span></td>

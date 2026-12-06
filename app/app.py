@@ -42,6 +42,12 @@ NAV_LINKS = {
 
 PROPERTY_TYPES = ["apartment", "house", "townhouse", "condo"]
 UNIT_STATUSES = ["available", "occupied", "maintenance"]
+NAV_PARENT = {
+    "tenant_property": "tenant_units",
+    "new_property": "landlord_properties",
+    "new_unit": "landlord_properties",
+    "edit_unit": "landlord_properties",
+}
 
 DB_ERROR_MESSAGES = [
     (psycopg2.OperationalError, "Could not reach the database. Please try again."),
@@ -69,7 +75,10 @@ def login_required(role=None):
 
 @app.context_processor
 def inject_nav_links():
-    return {"nav_links": NAV_LINKS.get(session.get("role"), [])}
+    return {
+        "nav_links": NAV_LINKS.get(session.get("role"), []),
+        "active": NAV_PARENT.get(request.endpoint, request.endpoint),
+    }
 
 
 @app.template_filter("money")
@@ -242,7 +251,7 @@ def tenant_property(property_id):
 def tenant_leases():
     tenant_id = session["person_id"]
     leases = db.query(
-        "select lease.lease_id, address, city, lease.unit_no, start_date, end_date, "
+        "select lease.lease_id, lease.property_id, address, city, lease.unit_no, start_date, end_date, "
         "monthly_rent, deposit, lease.status "
         "from signs, lease, property "
         "where signs.tenant_id = %s "
@@ -310,7 +319,7 @@ def tenant_requests():
                 ),
             )
             flash(f"Request submitted. Tagged as {category}, {urgency} urgency.", "success")
-        return redirect(url_for("tenant_requests"))
+            return redirect(url_for("tenant_requests"))
     requests_list = db.query(
         "select description, address, maintenance_request.unit_no, "
         "maintenance_request.status, submitted_date, resolved_date, ai_category, ai_urgency "
@@ -320,7 +329,9 @@ def tenant_requests():
         "order by submitted_date desc, request_id desc",
         (tenant_id,),
     )
-    return render_template("tenant_requests.html", units=units, requests=requests_list)
+    return render_template(
+        "tenant_requests.html", units=units, requests=requests_list, form=request.form
+    )
 
 
 @app.route("/tenant/reviews", methods=["GET", "POST"])
@@ -364,9 +375,11 @@ def tenant_reviews():
                 (tenant_id, property_id, rating, comment or None, date.today()),
             )
             flash("Review posted.", "success")
-        return redirect(url_for("tenant_reviews"))
+            return redirect(url_for("tenant_reviews"))
     can_review = [p for p in leased if p["property_id"] not in reviewed]
-    return render_template("reviews.html", reviews=reviews, can_review=can_review)
+    return render_template(
+        "reviews.html", reviews=reviews, can_review=can_review, form=request.form
+    )
 
 
 @app.route("/tenant/reviews/<int:property_id>/delete", methods=["POST"])

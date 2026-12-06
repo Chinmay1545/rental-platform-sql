@@ -21,10 +21,10 @@
         <td>{{ u.sqft or "-" }}</td>
         <td>{{ u.rent | money }}</td>
         <td>{{ u.predicted_rent | money }}</td>
-        <td><span class="tag">{{ u.status }}</span></td>
+        <td><span class="tag {% if u.status == 'available' %}tag-good{% endif %}">{{ u.status }}</span></td>
         <td>
           <a href="{{ url_for('edit_unit', property_id=p.property_id, unit_no=u.unit_no) }}">Edit</a>
-          <form method="post" action="{{ url_for('delete_unit', property_id=p.property_id, unit_no=u.unit_no) }}">
+          <form method="post" action="{{ url_for('delete_unit', property_id=p.property_id, unit_no=u.unit_no) }}" onsubmit="return confirm('Delete this unit?')">
             <button type="submit" class="button button-small">Delete</button>
           </form>
         </td>
