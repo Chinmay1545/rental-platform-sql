@@ -1,0 +1,25 @@
+property_id,landlord_id,address,city,state,zip,type,year_built
+1,1,2015 W University Dr,Mesa,AZ,85203,house,2022
+2,2,1767 S Rural Rd,Tempe,AZ,85281,apartment,2018
+3,3,1809 S Hardy Dr,Tempe,AZ,85282,apartment,2016
+4,4,2005 E University Dr,Tempe,AZ,85281,house,1986
+5,5,1250 W Ray Rd,Chandler,AZ,85224,house,2008
+6,6,2603 S Alma School Rd,Mesa,AZ,85201,townhouse,1982
+7,7,1088 E Southern Ave,Tempe,AZ,85281,apartment,2005
+8,8,795 W Ray Rd,Chandler,AZ,85225,apartment,2009
+9,9,372 E Broadway Rd,Tempe,AZ,85281,townhouse,2023
+10,10,1858 W University Dr,Mesa,AZ,85201,house,1990
+11,11,1479 N Dobson Rd,Mesa,AZ,85203,apartment,1986
+12,12,788 E Camelback Rd,Scottsdale,AZ,85251,apartment,2000
+13,6,1099 W Ray Rd,Chandler,AZ,85225,house,2022
+14,5,2566 S McClintock Dr,Tempe,AZ,85283,house,1981
+15,12,1604 E Roosevelt St,Phoenix,AZ,85006,apartment,2016
+16,12,568 N Dobson Rd,Mesa,AZ,85201,house,1996
+17,7,2571 S Mill Ave,Tempe,AZ,85282,house,1980
+18,4,2314 E Southern Ave,Tempe,AZ,85281,apartment,1993
+19,9,597 S Dorsey Ln,Tempe,AZ,85281,apartment,1981
+20,4,218 E Broadway Rd,Tempe,AZ,85283,apartment,2018
+21,10,2683 S Dorsey Ln,Tempe,AZ,85282,house,1977
+22,2,2597 S Rural Rd,Tempe,AZ,85283,condo,2002
+23,2,2981 W University Dr,Mesa,AZ,85203,apartment,2023
+24,8,2727 S Dobson Rd,Chandler,AZ,85225,condo,1996

@@ -1,0 +1,148 @@
+request_id,tenant_id,property_id,unit_no,description,status,submitted_date,resolved_date,cost,ai_category,ai_urgency
+1,33,1,A,Refrigerator is not cooling,resolved,2024-08-28,2024-08-31,206,appliance,high
+2,33,1,A,Burning smell coming from a wall outlet,resolved,2024-08-20,2024-08-20,194,electrical,emergency
+3,59,1,A,Toilet keeps running after flushing,resolved,2026-05-08,2026-05-21,91,plumbing,low
+4,42,1,A,Burning smell coming from a wall outlet,in_progress,2026-10-11,,,electrical,emergency
+5,118,1,A,Seeing cockroaches in the kitchen,resolved,2026-08-28,2026-09-02,176,pest,medium
+6,122,2,101,Smoke detector keeps chirping,resolved,2024-10-21,2024-10-23,30,other,medium
+7,122,2,101,Parking gate remote stopped working,resolved,2025-05-02,2025-05-08,50,other,low
+8,87,2,101,Pipe burst under the bathroom sink and water is flooding the floor,resolved,2026-01-11,2026-01-11,303,plumbing,emergency
+9,87,2,101,Bathroom drain is clogged and water is backing up,resolved,2025-09-30,2025-10-07,173,plumbing,medium
+10,87,2,101,Thermostat screen is blank,resolved,2026-05-25,2026-06-01,372,hvac,medium
+11,111,2,101,Thermostat screen is blank,resolved,2026-10-19,2026-10-21,444,hvac,medium
+12,111,2,101,Toilet keeps running after flushing,resolved,2026-09-16,2026-09-21,89,plumbing,low
+13,107,2,102,Front door lock is broken and the door won't close,resolved,2026-03-03,2026-03-05,271,structural,high
+14,107,2,102,Ceiling has a water stain that is growing,resolved,2025-09-11,2025-09-13,452,structural,medium
+15,107,2,102,Oven does not heat up,resolved,2025-09-02,2025-09-07,479,appliance,medium
+16,29,2,102,Window in the bedroom is cracked,resolved,2026-08-25,2026-09-01,435,structural,medium
+17,80,2,103,Refrigerator is not cooling,resolved,2024-09-22,2024-09-25,390,appliance,high
+18,115,2,103,"Water heater stopped working, no hot water",resolved,2024-08-16,2024-08-18,265,plumbing,high
+19,80,2,103,Thermostat screen is blank,resolved,2025-03-15,2025-03-20,216,hvac,medium
+20,69,2,103,"Air filter needs replacing, vents are dusty",resolved,2026-06-09,2026-06-15,641,hvac,low
+21,69,2,103,Window in the bedroom is cracked,resolved,2025-08-14,2025-08-19,205,structural,medium
+22,14,2,104,Smoke detector keeps chirping,resolved,2024-09-25,2024-10-01,55,other,medium
+23,14,2,104,Ceiling has a water stain that is growing,resolved,2025-06-19,2025-06-23,536,structural,medium
+24,93,2,104,Bathroom drain is clogged and water is backing up,resolved,2025-12-15,2025-12-21,400,plumbing,medium
+25,26,3,101,Seeing cockroaches in the kitchen,resolved,2026-08-29,2026-09-02,162,pest,medium
+26,26,3,101,Kitchen sink is leaking under the cabinet,resolved,2026-09-06,2026-09-09,277,plumbing,medium
+27,100,3,102,Scorpion found in the bathroom,resolved,2025-08-18,2025-08-20,246,pest,high
+28,100,3,102,"Air filter needs replacing, vents are dusty",resolved,2026-06-28,2026-07-05,783,hvac,low
+29,102,3,102,Ceiling has a water stain that is growing,resolved,2026-09-12,2026-09-14,193,structural,medium
+30,27,3,102,Ants coming in through the patio door,resolved,2026-09-21,2026-10-04,234,pest,low
+31,31,3,201,"AC stopped working completely, apartment is over 90 degrees",resolved,2025-05-09,2025-05-10,678,hvac,emergency
+32,31,3,201,"AC stopped working completely, apartment is over 90 degrees",resolved,2025-06-22,2025-06-22,421,hvac,emergency
+33,121,3,201,Washer leaks water during the spin cycle,resolved,2025-10-15,2025-10-18,348,appliance,medium
+34,121,3,201,Outlet in the bedroom stopped working,resolved,2025-10-17,2025-10-20,301,electrical,low
+35,17,3,202,Refrigerator is not cooling,resolved,2025-04-29,2025-04-30,274,appliance,high
+36,37,3,202,Kitchen sink is leaking under the cabinet,resolved,2026-05-31,2026-06-06,209,plumbing,medium
+37,83,3,203,Bathroom drain is clogged and water is backing up,resolved,2026-08-22,2026-08-29,113,plumbing,medium
+38,15,4,A,Thermostat screen is blank,resolved,2025-09-23,2025-09-26,286,hvac,medium
+39,53,5,A,Washer leaks water during the spin cycle,resolved,2025-06-27,2025-07-03,309,appliance,medium
+40,127,5,A,"AC stopped working completely, apartment is over 90 degrees",resolved,2026-09-04,2026-09-05,652,hvac,emergency
+41,127,5,A,Breaker keeps tripping when the microwave runs,resolved,2026-09-20,2026-09-22,209,electrical,medium
+42,68,6,3,Seeing cockroaches in the kitchen,resolved,2025-06-10,2025-06-14,224,pest,medium
+43,38,6,3,Smoke detector keeps chirping,resolved,2025-11-03,2025-11-09,88,other,medium
+44,28,6,3,"Air filter needs replacing, vents are dusty",resolved,2026-09-05,2026-09-08,450,hvac,low
+45,28,6,3,Ceiling has a water stain that is growing,in_progress,2026-10-30,,,structural,medium
+46,108,6,3,Dishwasher does not drain,resolved,2026-08-15,2026-08-24,496,appliance,low
+47,77,6,4,Breaker keeps tripping when the microwave runs,resolved,2026-10-03,2026-10-09,160,electrical,medium
+48,29,7,101,Oven does not heat up,resolved,2026-07-09,2026-07-12,494,appliance,medium
+49,115,7,101,Burning smell coming from a wall outlet,resolved,2026-08-10,2026-08-10,223,electrical,emergency
+50,115,7,101,Front door lock is broken and the door won't close,in_progress,2026-10-28,,,structural,high
+51,78,7,101,Kitchen sink is leaking under the cabinet,resolved,2026-08-31,2026-09-07,197,plumbing,medium
+52,44,8,102,Toilet keeps running after flushing,resolved,2026-10-15,2026-10-28,371,plumbing,low
+53,120,9,1,Kitchen sink is leaking under the cabinet,resolved,2025-01-23,2025-01-28,126,plumbing,medium
+54,110,9,1,Refrigerator is not cooling,resolved,2025-08-05,2025-08-07,343,appliance,high
+55,124,9,2,"AC stopped working completely, apartment is over 90 degrees",resolved,2026-05-27,2026-05-27,526,hvac,emergency
+56,124,9,2,Kitchen sink is leaking under the cabinet,resolved,2025-11-16,2025-11-22,410,plumbing,medium
+57,59,9,2,Pipe burst under the bathroom sink and water is flooding the floor,resolved,2026-10-01,2026-10-01,353,plumbing,emergency
+58,20,9,3,"Air filter needs replacing, vents are dusty",resolved,2024-12-28,2025-01-01,591,hvac,low
+59,68,9,3,Kitchen sink is leaking under the cabinet,resolved,2025-11-08,2025-11-15,92,plumbing,medium
+60,68,9,3,Dishwasher does not drain,resolved,2025-12-19,2026-01-01,196,appliance,low
+61,111,9,4,"AC stopped working completely, apartment is over 90 degrees",resolved,2025-05-04,2025-05-05,705,hvac,emergency
+62,23,9,4,Kitchen sink is leaking under the cabinet,resolved,2026-10-05,2026-10-09,92,plumbing,medium
+63,51,10,A,Burning smell coming from a wall outlet,resolved,2026-02-19,2026-02-19,277,electrical,emergency
+64,51,10,A,Bathroom drain is clogged and water is backing up,resolved,2025-11-05,2025-11-12,345,plumbing,medium
+65,101,10,A,"Water heater stopped working, no hot water",resolved,2026-06-20,2026-06-23,146,plumbing,high
+66,62,11,101,Dishwasher does not drain,resolved,2026-01-25,2026-02-08,306,appliance,low
+67,79,11,104,Lights flicker in the living room,resolved,2025-04-06,2025-04-10,306,electrical,medium
+68,79,11,104,Thermostat screen is blank,resolved,2025-03-17,2025-03-23,526,hvac,medium
+69,130,12,101,Oven does not heat up,resolved,2024-12-13,2024-12-19,486,appliance,medium
+70,130,12,101,Washer leaks water during the spin cycle,resolved,2025-06-19,2025-06-25,236,appliance,medium
+71,35,12,101,"Water heater stopped working, no hot water",resolved,2026-09-15,2026-09-16,299,plumbing,high
+72,35,12,101,Bathroom drain is clogged and water is backing up,resolved,2026-08-25,2026-08-27,104,plumbing,medium
+73,95,12,102,Breaker keeps tripping when the microwave runs,resolved,2026-04-24,2026-04-28,348,electrical,medium
+74,95,12,102,Kitchen sink is leaking under the cabinet,resolved,2025-10-28,2025-10-30,428,plumbing,medium
+75,94,12,102,"Air filter needs replacing, vents are dusty",in_progress,2026-10-26,,,hvac,low
+76,94,12,103,Burning smell coming from a wall outlet,resolved,2024-08-24,2024-08-25,95,electrical,emergency
+77,94,12,103,Bathroom drain is clogged and water is backing up,resolved,2024-11-05,2024-11-11,445,plumbing,medium
+78,26,12,104,Ceiling has a water stain that is growing,resolved,2025-12-24,2025-12-31,645,structural,medium
+79,26,12,104,Bathroom drain is clogged and water is backing up,resolved,2026-04-14,2026-04-16,294,plumbing,medium
+80,26,12,104,"AC stopped working completely, apartment is over 90 degrees",resolved,2025-11-26,2025-11-27,670,hvac,emergency
+81,90,12,104,Bathroom drain is clogged and water is backing up,resolved,2026-10-30,2026-11-01,418,plumbing,medium
+82,90,12,104,Ants coming in through the patio door,resolved,2026-08-06,2026-08-19,219,pest,low
+83,57,13,A,Seeing cockroaches in the kitchen,resolved,2024-08-01,2024-08-06,118,pest,medium
+84,67,13,A,Toilet keeps running after flushing,resolved,2025-05-07,2025-05-16,365,plumbing,low
+85,16,13,A,"AC stopped working completely, apartment is over 90 degrees",resolved,2025-11-01,2025-11-01,570,hvac,emergency
+86,67,14,A,Kitchen sink is leaking under the cabinet,resolved,2026-08-07,2026-08-11,98,plumbing,medium
+87,67,14,A,Dishwasher does not drain,resolved,2026-08-15,2026-08-23,218,appliance,low
+88,89,15,102,Toilet keeps running after flushing,resolved,2025-10-05,2025-10-15,372,plumbing,low
+89,123,15,102,Window in the bedroom is cracked,resolved,2026-08-06,2026-08-09,511,structural,medium
+90,123,15,102,Kitchen sink is leaking under the cabinet,resolved,2026-08-19,2026-08-22,158,plumbing,medium
+91,63,15,103,Refrigerator is not cooling,resolved,2025-03-02,2025-03-05,365,appliance,high
+92,63,15,103,Thermostat screen is blank,resolved,2025-05-23,2025-05-26,691,hvac,medium
+93,42,15,103,Dishwasher does not drain,resolved,2026-02-09,2026-02-22,326,appliance,low
+94,42,15,103,Seeing cockroaches in the kitchen,resolved,2026-02-14,2026-02-18,214,pest,medium
+95,42,15,103,"Air filter needs replacing, vents are dusty",resolved,2025-10-05,2025-10-15,743,hvac,low
+96,53,16,A,Kitchen sink is leaking under the cabinet,resolved,2025-08-04,2025-08-08,122,plumbing,medium
+97,18,16,A,Kitchen sink is leaking under the cabinet,resolved,2025-08-30,2025-09-05,371,plumbing,medium
+98,73,17,A,Dishwasher does not drain,resolved,2026-09-26,2026-10-08,335,appliance,low
+99,66,18,101,Oven does not heat up,resolved,2026-05-03,2026-05-08,270,appliance,medium
+100,66,18,101,Washer leaks water during the spin cycle,resolved,2025-12-19,2025-12-22,131,appliance,medium
+101,31,18,102,Front door lock is broken and the door won't close,resolved,2025-10-20,2025-10-21,398,structural,high
+102,120,19,101,Refrigerator is not cooling,resolved,2025-10-30,2025-10-31,528,appliance,high
+103,38,19,101,Refrigerator is not cooling,resolved,2026-10-06,2026-10-08,530,appliance,high
+104,117,19,101,Outlet in the bedroom stopped working,resolved,2026-09-09,2026-09-23,263,electrical,low
+105,117,19,101,Bathroom drain is clogged and water is backing up,resolved,2026-08-08,2026-08-11,246,plumbing,medium
+106,81,19,102,Seeing cockroaches in the kitchen,resolved,2024-10-31,2024-11-07,219,pest,medium
+107,28,19,102,Oven does not heat up,resolved,2025-11-13,2025-11-19,430,appliance,medium
+108,129,19,102,Smoke detector keeps chirping,resolved,2026-10-05,2026-10-07,40,other,medium
+109,129,19,102,Toilet keeps running after flushing,resolved,2026-10-06,2026-10-18,390,plumbing,low
+110,38,19,103,"AC stopped working completely, apartment is over 90 degrees",resolved,2025-06-27,2025-06-28,122,hvac,emergency
+111,38,19,103,Outlet in the bedroom stopped working,resolved,2025-06-19,2025-06-24,167,electrical,low
+112,114,20,101,"Water heater stopped working, no hot water",resolved,2026-05-16,2026-05-19,170,plumbing,high
+113,57,20,101,Scorpion found in the bathroom,resolved,2026-09-27,2026-09-30,167,pest,high
+114,57,20,101,Dishwasher does not drain,in_progress,2026-11-05,,,appliance,low
+115,57,20,101,AC is blowing warm air,in_progress,2026-10-16,,,hvac,high
+116,92,20,102,Seeing cockroaches in the kitchen,resolved,2026-08-15,2026-08-20,80,pest,medium
+117,58,20,103,"Water heater stopped working, no hot water",resolved,2024-08-30,2024-09-01,126,plumbing,high
+118,124,20,103,Ants coming in through the patio door,resolved,2024-11-17,2024-11-25,89,pest,low
+119,20,20,103,Ants coming in through the patio door,resolved,2026-01-29,2026-02-10,139,pest,low
+120,20,20,103,Mailbox key is missing,resolved,2025-08-10,2025-08-18,49,other,low
+121,20,20,103,Smoke detector keeps chirping,resolved,2025-11-18,2025-11-20,77,other,medium
+122,62,20,103,Refrigerator is not cooling,resolved,2026-08-13,2026-08-15,588,appliance,high
+123,86,20,104,AC is blowing warm air,resolved,2026-10-16,2026-10-17,395,hvac,high
+124,76,21,A,Washer leaks water during the spin cycle,resolved,2026-03-12,2026-03-15,499,appliance,medium
+125,55,21,A,Ants coming in through the patio door,resolved,2026-08-20,2026-09-03,162,pest,low
+126,55,21,A,Oven does not heat up,resolved,2026-08-12,2026-08-14,86,appliance,medium
+127,86,22,101,Mailbox key is missing,resolved,2026-03-31,2026-04-07,54,other,low
+128,98,22,102,Outlet in the bedroom stopped working,resolved,2025-05-28,2025-06-03,277,electrical,low
+129,98,22,102,Kitchen sink is leaking under the cabinet,resolved,2025-05-06,2025-05-13,247,plumbing,medium
+130,56,22,102,Pipe burst under the bathroom sink and water is flooding the floor,resolved,2026-01-20,2026-01-21,285,plumbing,emergency
+131,56,22,102,Pipe burst under the bathroom sink and water is flooding the floor,resolved,2026-04-19,2026-04-20,416,plumbing,emergency
+132,82,22,103,Refrigerator is not cooling,resolved,2026-08-12,2026-08-13,509,appliance,high
+133,82,22,103,Toilet keeps running after flushing,resolved,2026-08-17,2026-08-30,123,plumbing,low
+134,82,22,103,Bathroom drain is clogged and water is backing up,resolved,2026-09-30,2026-10-04,412,plumbing,medium
+135,52,22,201,Kitchen sink is leaking under the cabinet,resolved,2025-04-21,2025-04-27,143,plumbing,medium
+136,32,22,201,Kitchen sink is leaking under the cabinet,resolved,2026-03-01,2026-03-06,195,plumbing,medium
+137,32,22,201,Burning smell coming from a wall outlet,resolved,2025-09-06,2025-09-07,200,electrical,emergency
+138,14,22,203,Pipe burst under the bathroom sink and water is flooding the floor,resolved,2026-07-29,2026-07-30,233,plumbing,emergency
+139,74,23,101,Seeing cockroaches in the kitchen,resolved,2025-06-02,2025-06-07,76,pest,medium
+140,24,23,101,Burning smell coming from a wall outlet,resolved,2025-04-11,2025-04-12,294,electrical,emergency
+141,74,23,101,Thermostat screen is blank,resolved,2024-12-07,2024-12-13,559,hvac,medium
+142,91,23,102,"Water heater stopped working, no hot water",resolved,2026-08-12,2026-08-13,449,plumbing,high
+143,94,24,101,Burning smell coming from a wall outlet,resolved,2026-06-07,2026-06-08,304,electrical,emergency
+144,46,24,101,Window in the bedroom is cracked,resolved,2026-10-18,2026-10-25,687,structural,medium
+145,46,24,101,Scorpion found in the bathroom,resolved,2026-09-28,2026-09-30,139,pest,high
+146,113,24,102,Pipe burst under the bathroom sink and water is flooding the floor,resolved,2026-07-10,2026-07-11,184,plumbing,emergency
+147,79,24,102,Thermostat screen is blank,resolved,2026-09-25,2026-10-01,146,hvac,medium
