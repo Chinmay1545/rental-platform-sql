@@ -593,9 +593,9 @@ def own_open_request(request_id):
 @login_required("landlord")
 def update_request_status(request_id):
     status = request.form.get("status")
-    if own_open_request(request_id) is None:
-        pass
-    elif status not in ["open", "in_progress"]:
+    if not own_open_request(request_id):
+        return redirect(url_for("landlord_requests"))
+    if status not in ["open", "in_progress"]:
         flash("Status must be open or in progress.", "error")
     else:
         db.execute(
@@ -610,14 +610,14 @@ def update_request_status(request_id):
 @login_required("landlord")
 def resolve_request(request_id):
     row = own_open_request(request_id)
+    if not row:
+        return redirect(url_for("landlord_requests"))
     cost = request.form.get("cost", "").strip()
     try:
         resolved_date = date.fromisoformat(request.form.get("resolved_date", ""))
     except ValueError:
         resolved_date = None
-    if row is None:
-        pass
-    elif resolved_date is None or resolved_date < row["submitted_date"]:
+    if resolved_date is None or resolved_date < row["submitted_date"]:
         flash(f"Resolved date must be on or after {row['submitted_date']}.", "error")
     elif cost and to_positive(cost) is None:
         flash("Cost must be greater than 0, or left empty.", "error")
