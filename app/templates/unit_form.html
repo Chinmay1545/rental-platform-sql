@@ -3,7 +3,7 @@
 {% block content %}
 <section class="card auth-card">
   <h1>Add unit</h1>
-  <p class="muted">{{ prop.address }}, {{ prop.city }}. The predicted rent is filled in for you.</p>
+  <p class="muted">{{ prop.address }}, {{ prop.city }}</p>
   <form method="post">
     <label for="unit_no">Unit number</label>
     <input type="text" id="unit_no" name="unit_no" maxlength="10" value="{{ form.unit_no }}" required>
