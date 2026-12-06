@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}My Properties - Student Rental Platform{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>My Properties</h1>
+  <p><a class="button" href="{{ url_for('new_property') }}">Add property</a></p>
+</section>
+{% for p in properties %}
+<section class="card">
+  <h2>{{ p.address }}</h2>
+  <p class="muted">{{ p.city }}, {{ p.state }} {{ p.zip }} &middot; {{ p.type }}{% if p.year_built %} &middot; built {{ p.year_built }}{% endif %}</p>
+  {% if units.get(p.property_id) %}
+  <div class="table-wrap">
+    <table>
+      <tr><th>Unit</th><th>Beds</th><th>Baths</th><th>Sqft</th><th>Rent</th><th>Predicted</th><th>Status</th><th></th></tr>
+      {% for u in units[p.property_id] %}
+      <tr>
+        <td>{{ u.unit_no }}</td>
+        <td>{{ u.bedrooms }}</td>
+        <td>{{ u.bathrooms }}</td>
+        <td>{{ u.sqft or "-" }}</td>
+        <td>{{ u.rent | money }}</td>
+        <td>{{ u.predicted_rent | money }}</td>
+        <td><span class="tag">{{ u.status }}</span></td>
+        <td></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No units yet.</p>
+  {% endif %}
+  <p><a href="{{ url_for('new_unit', property_id=p.property_id) }}">Add unit</a></p>
+</section>
+{% else %}
+<section class="card"><p class="muted">You have no properties yet.</p></section>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Add Unit - Student Rental Platform{% endblock %}
+{% block content %}
+<section class="card auth-card">
+  <h1>Add unit</h1>
+  <p class="muted">{{ prop.address }}, {{ prop.city }}. The predicted rent is filled in for you.</p>
+  <form method="post">
+    <label for="unit_no">Unit number</label>
+    <input type="text" id="unit_no" name="unit_no" maxlength="10" value="{{ form.unit_no }}" required>
+    <label for="bedrooms">Bedrooms</label>
+    <input type="number" id="bedrooms" name="bedrooms" min="0" max="20" value="{{ form.bedrooms }}" required>
+    <label for="bathrooms">Bathrooms</label>
+    <input type="number" id="bathrooms" name="bathrooms" min="0.5" max="99.9" step="0.5" value="{{ form.bathrooms }}" required>
+    <label for="sqft">Square feet (optional)</label>
+    <input type="number" id="sqft" name="sqft" min="1" value="{{ form.sqft }}">
+    <label for="rent">Rent</label>
+    <input type="number" id="rent" name="rent" min="1" step="0.01" value="{{ form.rent }}" required>
+    <label for="status">Status</label>
+    <select id="status" name="status" required>
+      {% for s in statuses %}
+      <option value="{{ s }}" {% if form.status == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="button">Add unit</button>
+  </form>
+</section>
+{% endblock %}

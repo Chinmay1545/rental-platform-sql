@@ -34,8 +34,11 @@ NAV_LINKS = {
         ("Maintenance Requests", "tenant_requests"),
         ("My Reviews", "tenant_reviews"),
     ],
-    "landlord": [],
+    "landlord": [("My Properties", "landlord_properties")],
 }
+
+PROPERTY_TYPES = ["apartment", "house", "townhouse", "condo"]
+UNIT_STATUSES = ["available", "occupied", "maintenance"]
 
 DB_ERROR_MESSAGES = [
     (psycopg2.OperationalError, "Could not reach the database. Please try again."),
@@ -78,12 +81,12 @@ def to_int(value):
         return None
 
 
-def to_money(value):
+def to_positive(value, high=999999.99, places=2):
     try:
-        number = round(float(value), 2)
+        number = round(float(value), places)
     except (TypeError, ValueError):
         return None
-    return number if 0 < number <= 999999.99 else None
+    return number if 0 < number <= high else None
 
 
 @app.route("/")
@@ -169,11 +172,11 @@ def tenant_units():
         conditions.append("city = %s")
         params.append(city)
     if max_rent:
-        if to_money(max_rent) is None:
+        if to_positive(max_rent) is None:
             flash("Max rent must be a number greater than 0.", "error")
         else:
             conditions.append("rent <= %s")
-            params.append(to_money(max_rent))
+            params.append(to_positive(max_rent))
     if min_bedrooms:
         if to_int(min_bedrooms) is None or to_int(min_bedrooms) < 0:
             flash("Min bedrooms must be a whole number, 0 or more.", "error")
@@ -376,6 +379,119 @@ def delete_review(property_id):
     else:
         flash("That review does not exist.", "error")
     return redirect(url_for("tenant_reviews"))
+
+
+def own_property(property_id):
+    prop = db.query(
+        "select property_id, address, city from property "
+        "where property_id = %s and landlord_id = %s",
+        (property_id, session["person_id"]),
+        one=True,
+    )
+    if prop is None:
+        abort(403)
+    return prop
+
+
+@app.route("/landlord/properties")
+@login_required("landlord")
+def landlord_properties():
+    properties = db.query(
+        "select * from property where landlord_id = %s order by property_id",
+        (session["person_id"],),
+    )
+    rows = db.query(
+        "select unit.* from unit, property "
+        "where unit.property_id = property.property_id "
+        "and landlord_id = %s "
+        "order by unit_no",
+        (session["person_id"],),
+    )
+    units = {}
+    for row in rows:
+        units.setdefault(row["property_id"], []).append(row)
+    return render_template("landlord_properties.html", properties=properties, units=units)
+
+
+@app.route("/landlord/properties/new", methods=["GET", "POST"])
+@login_required("landlord")
+def new_property():
+    form = request.form
+    if request.method == "POST":
+        address = form.get("address", "").strip()
+        city = form.get("city", "").strip()
+        state = form.get("state", "").strip().upper()
+        zip_code = form.get("zip", "").strip()
+        year_built = form.get("year_built", "").strip()
+        if not address or len(address) > 150:
+            flash("Address is required and must be 150 characters or less.", "error")
+        elif not city or len(city) > 50:
+            flash("City is required and must be 50 characters or less.", "error")
+        elif len(state) != 2 or not state.isalpha():
+            flash("State must be 2 letters.", "error")
+        elif len(zip_code) != 5 or not zip_code.isdigit():
+            flash("Zip must be 5 digits.", "error")
+        elif form.get("type") not in PROPERTY_TYPES:
+            flash("Choose a property type.", "error")
+        elif year_built and not 1800 < (to_int(year_built) or 0) <= date.today().year:
+            flash(f"Year built must be between 1801 and {date.today().year}.", "error")
+        else:
+            db.execute(
+                "insert into property values (%s, %s, %s, %s, %s, %s, %s, %s)",
+                (
+                    db.next_id("property", "property_id"),
+                    session["person_id"],
+                    address,
+                    city,
+                    state,
+                    zip_code,
+                    form["type"],
+                    to_int(year_built),
+                ),
+            )
+            flash("Property added.", "success")
+            return redirect(url_for("landlord_properties"))
+    return render_template("property_form.html", form=form, types=PROPERTY_TYPES)
+
+
+@app.route("/landlord/properties/<int:property_id>/units/new", methods=["GET", "POST"])
+@login_required("landlord")
+def new_unit(property_id):
+    prop = own_property(property_id)
+    form = request.form
+    if request.method == "POST":
+        unit_no = form.get("unit_no", "").strip()
+        bedrooms = to_int(form.get("bedrooms"))
+        bathrooms = to_positive(form.get("bathrooms"), 99.9, 1)
+        sqft = form.get("sqft", "").strip()
+        rent = to_positive(form.get("rent"))
+        if not unit_no or len(unit_no) > 10:
+            flash("Unit number is required and must be 10 characters or less.", "error")
+        elif bedrooms is None or not 0 <= bedrooms <= 20:
+            flash("Bedrooms must be a whole number from 0 to 20.", "error")
+        elif bathrooms is None:
+            flash("Bathrooms must be a number greater than 0.", "error")
+        elif sqft and not 0 < (to_int(sqft) or 0) <= 100000:
+            flash("Square feet must be a whole number greater than 0.", "error")
+        elif rent is None:
+            flash("Rent must be a number greater than 0.", "error")
+        elif form.get("status") not in UNIT_STATUSES:
+            flash("Choose a unit status.", "error")
+        elif db.query(
+            "select unit_no from unit where property_id = %s and unit_no = %s",
+            (property_id, unit_no),
+            one=True,
+        ):
+            flash(f"Unit {unit_no} already exists in this property.", "error")
+        else:
+            predicted = ai.predict_rent(prop["city"], bedrooms, bathrooms, to_int(sqft))
+            db.execute(
+                "insert into unit values (%s, %s, %s, %s, %s, %s, %s, %s)",
+                (property_id, unit_no, bedrooms, bathrooms, to_int(sqft), rent, form["status"], predicted),
+            )
+            flash(f"Unit {unit_no} added. Predicted rent is ${predicted:,.2f}.", "success")
+            return redirect(url_for("landlord_properties"))
+    return render_template("unit_form.html", form=form, prop=prop, statuses=UNIT_STATUSES)
 
 
 @app.errorhandler(403)
