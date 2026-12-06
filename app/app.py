@@ -333,6 +333,7 @@ def tenant_reviews():
         "where signs.tenant_id = %s "
         "and signs.lease_id = lease.lease_id "
         "and lease.property_id = property.property_id "
+        "and lease.status in ('active', 'ended') "
         "order by address",
         (tenant_id,),
     )
@@ -518,6 +519,13 @@ def edit_unit(property_id, unit_no):
             flash("Rent must be a number greater than 0.", "error")
         elif status not in UNIT_STATUSES:
             flash("Choose a unit status.", "error")
+        elif status == "available" and db.query(
+            "select lease_id from lease "
+            "where property_id = %s and unit_no = %s and status = 'active'",
+            (property_id, unit_no),
+            one=True,
+        ):
+            flash(f"Unit {unit_no} has an active lease and cannot be marked available.", "error")
         else:
             db.execute(
                 "update unit set rent = %s, status = %s "
