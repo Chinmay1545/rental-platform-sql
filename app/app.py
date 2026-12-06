@@ -649,16 +649,28 @@ def resolve_request(request_id):
     return redirect(url_for("landlord_requests"))
 
 
+def error_page(title, message, code):
+    return render_template("error.html", title=title, message=message), code
+
+
 @app.errorhandler(403)
 def forbidden(error):
-    return (
-        render_template(
-            "error.html",
-            title="Access denied",
-            message="You do not have permission to view this page.",
-        ),
-        403,
-    )
+    return error_page("Access denied", "You do not have permission to view this page.", 403)
+
+
+@app.errorhandler(404)
+def not_found(error):
+    return error_page("Page not found", "That page does not exist.", 404)
+
+
+@app.errorhandler(405)
+def not_allowed(error):
+    return error_page("Page not found", "That page cannot be opened directly.", 405)
+
+
+@app.errorhandler(500)
+def server_error(error):
+    return error_page("Something went wrong", "Please go back and try again.", 500)
 
 
 @app.errorhandler(psycopg2.Error)
@@ -675,11 +687,4 @@ def database_error(error):
         request.method == "POST" or back.path != request.path
     ):
         return redirect(request.referrer)
-    return (
-        render_template(
-            "error.html",
-            title="Something went wrong",
-            message="The page could not be loaded.",
-        ),
-        500,
-    )
+    return error_page("Something went wrong", "The page could not be loaded.", 500)
