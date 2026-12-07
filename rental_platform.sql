@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict OzPm1ZklODcGqyHYdjHdYQVmiSLwzS03wGzSIUtXwCbeOJWhdPHkUsqCWMRCbMA
+\restrict ceaTUBw8ckBQAbag1GcF2VlEqEbG8JjWphfS7tbxPH1GQrcoaaMaJGNUW66M7AN
 
 -- Dumped from database version 18.6 (Homebrew)
 -- Dumped by pg_dump version 18.6 (Homebrew)
@@ -10,7 +10,6 @@
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
-SET transaction_timeout = 0;
 SET client_encoding = 'UTF8';
 SET standard_conforming_strings = on;
 SELECT pg_catalog.set_config('search_path', '', false);
@@ -24,7 +23,7 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- Name: landlord; Type: TABLE; Schema: public; Owner: akall
+-- Name: landlord; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.landlord (
@@ -33,10 +32,8 @@ CREATE TABLE public.landlord (
 );
 
 
-ALTER TABLE public.landlord OWNER TO akall;
-
 --
--- Name: lease; Type: TABLE; Schema: public; Owner: akall
+-- Name: lease; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.lease (
@@ -55,10 +52,8 @@ CREATE TABLE public.lease (
 );
 
 
-ALTER TABLE public.lease OWNER TO akall;
-
 --
--- Name: maintenance_request; Type: TABLE; Schema: public; Owner: akall
+-- Name: maintenance_request; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.maintenance_request (
@@ -80,10 +75,8 @@ CREATE TABLE public.maintenance_request (
 );
 
 
-ALTER TABLE public.maintenance_request OWNER TO akall;
-
 --
--- Name: person; Type: TABLE; Schema: public; Owner: akall
+-- Name: person; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.person (
@@ -94,10 +87,8 @@ CREATE TABLE public.person (
 );
 
 
-ALTER TABLE public.person OWNER TO akall;
-
 --
--- Name: property; Type: TABLE; Schema: public; Owner: akall
+-- Name: property; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.property (
@@ -114,10 +105,8 @@ CREATE TABLE public.property (
 );
 
 
-ALTER TABLE public.property OWNER TO akall;
-
 --
--- Name: review; Type: TABLE; Schema: public; Owner: akall
+-- Name: review; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.review (
@@ -130,10 +119,8 @@ CREATE TABLE public.review (
 );
 
 
-ALTER TABLE public.review OWNER TO akall;
-
 --
--- Name: signs; Type: TABLE; Schema: public; Owner: akall
+-- Name: signs; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.signs (
@@ -142,10 +129,8 @@ CREATE TABLE public.signs (
 );
 
 
-ALTER TABLE public.signs OWNER TO akall;
-
 --
--- Name: tenant; Type: TABLE; Schema: public; Owner: akall
+-- Name: tenant; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.tenant (
@@ -154,10 +139,8 @@ CREATE TABLE public.tenant (
 );
 
 
-ALTER TABLE public.tenant OWNER TO akall;
-
 --
--- Name: unit; Type: TABLE; Schema: public; Owner: akall
+-- Name: unit; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.unit (
@@ -178,10 +161,8 @@ CREATE TABLE public.unit (
 );
 
 
-ALTER TABLE public.unit OWNER TO akall;
-
 --
--- Data for Name: landlord; Type: TABLE DATA; Schema: public; Owner: akall
+-- Data for Name: landlord; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.landlord (person_id, company_name) FROM stdin;
@@ -201,7 +182,7 @@ COPY public.landlord (person_id, company_name) FROM stdin;
 
 
 --
--- Data for Name: lease; Type: TABLE DATA; Schema: public; Owner: akall
+-- Data for Name: lease; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.lease (lease_id, property_id, unit_no, start_date, end_date, monthly_rent, deposit, status) FROM stdin;
@@ -335,7 +316,7 @@ COPY public.lease (lease_id, property_id, unit_no, start_date, end_date, monthly
 
 
 --
--- Data for Name: maintenance_request; Type: TABLE DATA; Schema: public; Owner: akall
+-- Data for Name: maintenance_request; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.maintenance_request (request_id, tenant_id, property_id, unit_no, description, status, submitted_date, resolved_date, cost, ai_category, ai_urgency) FROM stdin;
@@ -486,12 +467,11 @@ COPY public.maintenance_request (request_id, tenant_id, property_id, unit_no, de
 145	46	24	101	Scorpion found in the bathroom	resolved	2026-09-28	2026-09-30	139.00	pest	high
 146	113	24	102	Pipe burst under the bathroom sink and water is flooding the floor	resolved	2026-07-10	2026-07-11	184.00	plumbing	emergency
 147	79	24	102	Thermostat screen is blank	resolved	2026-09-25	2026-10-01	146.00	hvac	medium
-148	57	20	101	The AC stopped working and it's 110 degrees inside.	resolved	2026-12-06	2026-12-06	234.00	hvac	emergency
 \.
 
 
 --
--- Data for Name: person; Type: TABLE DATA; Schema: public; Owner: akall
+-- Data for Name: person; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.person (person_id, name, email, phone) FROM stdin;
@@ -631,7 +611,7 @@ COPY public.person (person_id, name, email, phone) FROM stdin;
 
 
 --
--- Data for Name: property; Type: TABLE DATA; Schema: public; Owner: akall
+-- Data for Name: property; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.property (property_id, landlord_id, address, city, state, zip, type, year_built) FROM stdin;
@@ -659,12 +639,11 @@ COPY public.property (property_id, landlord_id, address, city, state, zip, type,
 22	2	2597 S Rural Rd	Tempe	AZ	85283	condo	2002
 23	2	2981 W University Dr	Mesa	AZ	85203	apartment	2023
 24	8	2727 S Dobson Rd	Chandler	AZ	85225	condo	1996
-25	2	3242 R Uni s	Tempe	AZ	85288	apartment	\N
 \.
 
 
 --
--- Data for Name: review; Type: TABLE DATA; Schema: public; Owner: akall
+-- Data for Name: review; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.review (tenant_id, property_id, rating, comment, review_date) FROM stdin;
@@ -736,7 +715,7 @@ COPY public.review (tenant_id, property_id, rating, comment, review_date) FROM s
 
 
 --
--- Data for Name: signs; Type: TABLE DATA; Schema: public; Owner: akall
+-- Data for Name: signs; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.signs (tenant_id, lease_id) FROM stdin;
@@ -934,7 +913,7 @@ COPY public.signs (tenant_id, lease_id) FROM stdin;
 
 
 --
--- Data for Name: tenant; Type: TABLE DATA; Schema: public; Owner: akall
+-- Data for Name: tenant; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.tenant (person_id, university) FROM stdin;
@@ -1062,7 +1041,7 @@ COPY public.tenant (person_id, university) FROM stdin;
 
 
 --
--- Data for Name: unit; Type: TABLE DATA; Schema: public; Owner: akall
+-- Data for Name: unit; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.unit (property_id, unit_no, bedrooms, bathrooms, sqft, rent, status, predicted_rent) FROM stdin;
@@ -1134,7 +1113,7 @@ COPY public.unit (property_id, unit_no, bedrooms, bathrooms, sqft, rent, status,
 
 
 --
--- Name: landlord landlord_pkey; Type: CONSTRAINT; Schema: public; Owner: akall
+-- Name: landlord landlord_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.landlord
@@ -1142,7 +1121,7 @@ ALTER TABLE ONLY public.landlord
 
 
 --
--- Name: lease lease_pkey; Type: CONSTRAINT; Schema: public; Owner: akall
+-- Name: lease lease_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.lease
@@ -1150,7 +1129,7 @@ ALTER TABLE ONLY public.lease
 
 
 --
--- Name: maintenance_request maintenance_request_pkey; Type: CONSTRAINT; Schema: public; Owner: akall
+-- Name: maintenance_request maintenance_request_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.maintenance_request
@@ -1158,7 +1137,7 @@ ALTER TABLE ONLY public.maintenance_request
 
 
 --
--- Name: person person_email_key; Type: CONSTRAINT; Schema: public; Owner: akall
+-- Name: person person_email_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.person
@@ -1166,7 +1145,7 @@ ALTER TABLE ONLY public.person
 
 
 --
--- Name: person person_pkey; Type: CONSTRAINT; Schema: public; Owner: akall
+-- Name: person person_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.person
@@ -1174,7 +1153,7 @@ ALTER TABLE ONLY public.person
 
 
 --
--- Name: property property_pkey; Type: CONSTRAINT; Schema: public; Owner: akall
+-- Name: property property_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.property
@@ -1182,7 +1161,7 @@ ALTER TABLE ONLY public.property
 
 
 --
--- Name: review review_pkey; Type: CONSTRAINT; Schema: public; Owner: akall
+-- Name: review review_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.review
@@ -1190,7 +1169,7 @@ ALTER TABLE ONLY public.review
 
 
 --
--- Name: signs signs_pkey; Type: CONSTRAINT; Schema: public; Owner: akall
+-- Name: signs signs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.signs
@@ -1198,7 +1177,7 @@ ALTER TABLE ONLY public.signs
 
 
 --
--- Name: tenant tenant_pkey; Type: CONSTRAINT; Schema: public; Owner: akall
+-- Name: tenant tenant_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.tenant
@@ -1206,7 +1185,7 @@ ALTER TABLE ONLY public.tenant
 
 
 --
--- Name: unit unit_pkey; Type: CONSTRAINT; Schema: public; Owner: akall
+-- Name: unit unit_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.unit
@@ -1214,7 +1193,7 @@ ALTER TABLE ONLY public.unit
 
 
 --
--- Name: landlord landlord_person_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: akall
+-- Name: landlord landlord_person_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.landlord
@@ -1222,7 +1201,7 @@ ALTER TABLE ONLY public.landlord
 
 
 --
--- Name: lease lease_property_id_unit_no_fkey; Type: FK CONSTRAINT; Schema: public; Owner: akall
+-- Name: lease lease_property_id_unit_no_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.lease
@@ -1230,7 +1209,7 @@ ALTER TABLE ONLY public.lease
 
 
 --
--- Name: maintenance_request maintenance_request_property_id_unit_no_fkey; Type: FK CONSTRAINT; Schema: public; Owner: akall
+-- Name: maintenance_request maintenance_request_property_id_unit_no_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.maintenance_request
@@ -1238,7 +1217,7 @@ ALTER TABLE ONLY public.maintenance_request
 
 
 --
--- Name: maintenance_request maintenance_request_tenant_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: akall
+-- Name: maintenance_request maintenance_request_tenant_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.maintenance_request
@@ -1246,7 +1225,7 @@ ALTER TABLE ONLY public.maintenance_request
 
 
 --
--- Name: property property_landlord_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: akall
+-- Name: property property_landlord_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.property
@@ -1254,7 +1233,7 @@ ALTER TABLE ONLY public.property
 
 
 --
--- Name: review review_property_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: akall
+-- Name: review review_property_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.review
@@ -1262,7 +1241,7 @@ ALTER TABLE ONLY public.review
 
 
 --
--- Name: review review_tenant_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: akall
+-- Name: review review_tenant_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.review
@@ -1270,7 +1249,7 @@ ALTER TABLE ONLY public.review
 
 
 --
--- Name: signs signs_lease_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: akall
+-- Name: signs signs_lease_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.signs
@@ -1278,7 +1257,7 @@ ALTER TABLE ONLY public.signs
 
 
 --
--- Name: signs signs_tenant_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: akall
+-- Name: signs signs_tenant_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.signs
@@ -1286,7 +1265,7 @@ ALTER TABLE ONLY public.signs
 
 
 --
--- Name: tenant tenant_person_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: akall
+-- Name: tenant tenant_person_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.tenant
@@ -1294,7 +1273,7 @@ ALTER TABLE ONLY public.tenant
 
 
 --
--- Name: unit unit_property_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: akall
+-- Name: unit unit_property_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.unit
@@ -1305,5 +1284,5 @@ ALTER TABLE ONLY public.unit
 -- PostgreSQL database dump complete
 --
 
-\unrestrict OzPm1ZklODcGqyHYdjHdYQVmiSLwzS03wGzSIUtXwCbeOJWhdPHkUsqCWMRCbMA
+\unrestrict ceaTUBw8ckBQAbag1GcF2VlEqEbG8JjWphfS7tbxPH1GQrcoaaMaJGNUW66M7AN
 
